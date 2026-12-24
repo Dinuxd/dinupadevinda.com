@@ -35,7 +35,7 @@ const logit = (p: number) => {
 };
 const LIMIT = logit(0.997);
 const confidenceY = (p: number) => CONF.top + CONF.height * (0.5 - logit(p) / (2 * LIMIT));
-const asPercent = (p: number) => (p < 0.1 ? `${(p * 100).toFixed(1)}%` : `${Math.round(p * 100)}%`);
+const asPercent = (p: number) => (p < 0.1 ? `${Number((p * 100).toFixed(1))}%` : `${Math.round(p * 100)}%`);
 
 function findAlarms(drive: Drive, threshold: number) {
   const alarms: { start: number; end: number; hit: boolean }[] = [];

@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
 import { profile } from "@/content/profile";
+import { pageMetadata } from "@/content/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Contact Dinupa Devinda for machine learning projects, R&D, embedded systems, automation, and technical collaborations.",
-  alternates: { canonical: "/contact/" }
-};
+export const metadata = pageMetadata(
+  "Contact",
+  "Contact Dinupa Devinda for machine learning projects, R&D, embedded systems, automation, and technical collaborations.",
+  "/contact/"
+);
 
 const elsewhere = [
   ["GitHub", profile.links.github],

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { MessageCircle, X } from "lucide-react";
+import { useReadingScroll } from "./chat-visibility";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 type ChatSource = {
@@ -313,6 +314,7 @@ export function ChatWidget() {
   const [input, setInput] = useState("");
   const [requestStage, setRequestStage] = useState<"verifying" | "answering" | null>(null);
   const [needsCheck, setNeedsCheck] = useState(false);
+  const reading = useReadingScroll();
   const isLoading = requestStage !== null;
   const nextId = useRef(2);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -510,6 +512,17 @@ export function ChatWidget() {
     }
   }, []);
 
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (isOpen) {
+      // On touch screens this would pop the keyboard over the conversation.
+      if (window.matchMedia("(pointer: fine)").matches) document.getElementById("portfolio-chat-question")?.focus();
+    } else if (wasOpen.current) {
+      document.querySelector<HTMLButtonElement>(".chat-toggle")?.focus({ preventScroll: true });
+    }
+    wasOpen.current = isOpen;
+  }, [isOpen]);
+
   useEffect(() => {
     if (isOpen) return;
     turnstileTokenResolver.current?.reject(new Error("Chat closed."));
@@ -620,6 +633,7 @@ export function ChatWidget() {
       <button
         type="button"
         className="chat-toggle"
+        data-aside={(reading && !isOpen) || undefined}
         onClick={() => setIsOpen((current) => !current)}
         aria-expanded={isOpen}
         aria-controls="portfolio-chat-panel"

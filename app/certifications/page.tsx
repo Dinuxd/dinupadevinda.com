@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { certifications, chessAchievements, honors } from "@/content/certifications";
+import { pageMetadata } from "@/content/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Certifications",
-  description:
-    "Certifications, honors, machine learning training, embedded systems training, and awards for Dinupa Devinda.",
-  alternates: { canonical: "/certifications/" }
-};
+export const metadata = pageMetadata(
+  "Certifications",
+  "Certifications, honors, machine learning training, embedded systems training, and awards for Dinupa Devinda.",
+  "/certifications/"
+);
 
+/** Small preview; the link opens the full certificate. */
+const thumb = (src: string) => src.replace(/\.\w+$/, "-thumb.webp");
 const isCourse = (issuer: string) => issuer.startsWith("LinkedIn Learning");
 const programmes = certifications.filter((item) => !isCourse(item.issuer));
 const courses = certifications.filter((item) => isCourse(item.issuer));
@@ -25,7 +26,7 @@ export default function CertificationsPage() {
         {programmes.map((item) => (
           <li key={item.title}>
             <a href={item.image} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${item.title} certificate`}>
-              <Image src={item.image} alt="" width={900} height={640} />
+              <Image src={thumb(item.image)} alt="" width={900} height={640} />
             </a>
             <h2>{item.title}</h2>
             <p>{item.issuer}, {item.date.replace("Issued ", "")}</p>
@@ -49,7 +50,7 @@ export default function CertificationsPage() {
         {honors.map((item) => (
           <li key={item.title}>
             <a href={item.image} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${item.title} certificate`}>
-              <Image src={item.image} alt="" width={900} height={640} />
+              <Image src={thumb(item.image)} alt="" width={900} height={640} />
             </a>
             <h3>{item.title}</h3>
             <p>{item.issuer}, {item.date}</p>

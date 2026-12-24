@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { education } from "@/content/experience";
 import { profile, skills } from "@/content/profile";
+import { pageMetadata } from "@/content/page-metadata";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "About Dinupa Devinda, an AI/ML and software engineer working across computer vision, language models, RAG, and applied machine learning.",
-  alternates: { canonical: "/about/" }
-};
+export const metadata = pageMetadata(
+  "About",
+  "About Dinupa Devinda, an AI/ML and software engineer working across computer vision, language models, RAG, and applied machine learning.",
+  "/about/"
+);
 
 export default function AboutPage() {
   return (

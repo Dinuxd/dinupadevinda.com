@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies } from "@/content/case-studies";
+import { pageMetadata } from "@/content/page-metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const study = caseStudies.find((item) => item.slug === slug);
-  return study ? { title: study.title, description: study.lead, alternates: { canonical: `/projects/${slug}/` } } : {};
+  return study ? pageMetadata(study.title, study.lead, `/projects/${slug}/`) : {};
 }
 
 export default async function CaseStudyPage({ params }: Props) {

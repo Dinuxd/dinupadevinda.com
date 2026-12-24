@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import type { ProjectMedia } from "@/content/projects";
 
 /** A still that opens the photo or demo video in a dialog. Video loads only when opened. */
-export function MediaButton({ media, title, className = "" }: { media: ProjectMedia; title: string; className?: string }) {
+export function MediaButton({ media, title, asText = false }: { media: ProjectMedia; title: string; asText?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const isVideo = media.type === "video";
@@ -14,10 +14,10 @@ export function MediaButton({ media, title, className = "" }: { media: ProjectMe
 
   return (
     <>
-      <button type="button" className={`media-button ${className}`} onClick={() => { setOpen(true); dialog.current?.showModal(); }}
+      <button type="button" className={asText ? "text-button" : "media-button"} onClick={() => { setOpen(true); dialog.current?.showModal(); }}
         aria-label={isVideo ? `Play the ${title} video` : `Enlarge the ${title} photo`}>
-        <Image src={still} alt="" width={1280} height={800} />
-        {isVideo ? <span className="media-play"><Play size={16} fill="currentColor" aria-hidden="true" />Play video</span> : null}
+        {asText ? (isVideo ? "Watch the demo" : "See the photo") : <Image src={still} alt="" width={1280} height={800} />}
+        {isVideo && !asText ? <span className="media-play"><Play size={16} fill="currentColor" aria-hidden="true" />Play video</span> : null}
       </button>
       <dialog ref={dialog} className="media-dialog" aria-label={title} onClose={() => setOpen(false)}
         onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>

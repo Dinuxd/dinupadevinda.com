@@ -288,7 +288,7 @@ const projectEntries: Project[] = [
     },
     limitations:
       "Metrics and recall notes are documented in the GitHub repo.",
-    result: "Precision 0.78, recall 0.48 on 9,062 test images.",
+    result: "Usually right when it reports a sign, but misses about half of them.",
     priority: 4,
     featured: true
   },
@@ -315,7 +315,7 @@ const projectEntries: Project[] = [
     },
     limitations:
       "Internal metrics are strong; field validation is the next step.",
-    result: "Precision and recall 0.998 on an internal test split. Not yet validated on the road.",
+    result: "Near-perfect on its own test recordings. Not yet validated on the road.",
     priority: 5,
     featured: true
   },
@@ -342,7 +342,7 @@ const projectEntries: Project[] = [
     },
     limitations:
       "Prototype module with validation limits stated.",
-    result: "Audio model F1 0.83. IMU model F1 0.95, on a small dataset with one crash segment.",
+    result: "The motion model was tested on a small dataset with one crash segment.",
     priority: 6,
     featured: true
   },
@@ -369,7 +369,7 @@ const projectEntries: Project[] = [
     },
     limitations:
       "Recall-focused prototype with false-positive tradeoffs documented in the repository.",
-    result: "Recall 0.98 and precision 0.51 in internal validation. Tuned to miss few lane changes, so it raises false alarms.",
+    result: "Tuned to miss few lane changes, so it raises false alarms.",
     priority: 7,
     featured: true
   },
@@ -396,7 +396,7 @@ const projectEntries: Project[] = [
     },
     limitations:
       "High precision prototype; recall still needs improvement before real safety use.",
-    result: "Precision 0.93, recall 0.51 for aggressive driving in final validation.",
+    result: "Rarely wrong when it raises an alarm, but misses about half the events.",
     priority: 8,
     featured: true
   },

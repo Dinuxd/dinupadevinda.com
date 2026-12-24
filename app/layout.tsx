@@ -4,6 +4,7 @@ import "./globals.css";
 import { ChatWidget } from "@/components/chat-widget";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { shareImage } from "@/content/page-metadata";
 import { profile, siteUrl } from "@/content/profile";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font-archivo" });
@@ -26,21 +27,14 @@ export const metadata: Metadata = {
     description:
       "Computer vision, language models, RAG, and applied AI systems by Dinupa Devinda.",
     siteName: "Dinupa Devinda Portfolio",
-    images: [
-      {
-        url: profile.portrait,
-        width: 1254,
-        height: 1254,
-        alt: "Dinupa Devinda"
-      }
-    ]
+    images: [shareImage]
   },
   twitter: {
     card: "summary_large_image",
     title: "Dinupa Devinda | AI/ML Engineer | Software Engineer",
     description:
       "Computer vision, language models, RAG, and applied AI systems by Dinupa Devinda.",
-    images: [profile.portrait]
+    images: [shareImage.url]
   },
   icons: {
     icon: profile.portrait
@@ -66,8 +60,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <a className="skip-link" href="#content">Skip to content</a>
         <SiteHeader />
-        <main className="page-shell">{children}</main>
+        <main id="content" tabIndex={-1} className="page-shell">{children}</main>
         <SiteFooter />
         <ChatWidget />
       </body>

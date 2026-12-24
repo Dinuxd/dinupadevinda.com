@@ -1,17 +1,5 @@
+import { formatScore, modelScores } from "@/content/model-scores";
 import { transformerScopeDemo } from "@/content/transformer-scope-demo";
-
-/* Numbers come from each module's MODEL_CARD.md or evaluation file on GitHub. */
-/** Two decimals would round 0.998 up to a perfect score. */
-const score = (value: number) => (value > 0.99 && value < 1 ? value.toFixed(3) : value.toFixed(2));
-
-const models = [
-  { name: "Vehicle horn", signal: "Microphone", precision: 0.998, recall: 0.999, note: "Internal test split" },
-  { name: "Crash, by motion", signal: "Motion sensor", precision: 0.9, recall: 1, note: "Small dataset, one crash segment" },
-  { name: "Crash, by sound", signal: "Microphone", precision: 0.868, recall: 0.792, note: "Held-out test" },
-  { name: "Lane change", signal: "Motion sensor", precision: 0.507, recall: 0.981, note: "Internal validation" },
-  { name: "Aggressive driving", signal: "Motion sensor", precision: 0.929, recall: 0.51, note: "Final validation" },
-  { name: "Road signs", signal: "Front camera", precision: 0.783, recall: 0.481, note: "9,062 test images" }
-];
 
 export function ModelScores() {
   return (
@@ -27,7 +15,7 @@ export function ModelScores() {
         </ul>
       </div>
       <ul className="scores">
-        {models.map((model) => {
+        {modelScores.map((model) => {
           const low = Math.min(model.precision, model.recall);
           const high = Math.max(model.precision, model.recall);
           return (
@@ -38,7 +26,7 @@ export function ModelScores() {
                 <i className="recall" style={{ left: `${model.recall * 100}%` }} />
                 <i className="precision" style={{ left: `${model.precision * 100}%` }} />
               </div>
-              <p><span className="sr-only">Precision </span>{score(model.precision)}<span className="sr-only">, recall </span><span aria-hidden="true"> / </span>{score(model.recall)}</p>
+              <p><span className="sr-only">Precision </span>{formatScore(model.precision)}<span className="sr-only">, recall </span><span aria-hidden="true"> / </span>{formatScore(model.recall)}</p>
             </li>
           );
         })}

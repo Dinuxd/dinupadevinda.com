@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
 import { experience } from "@/content/experience";
+import { pageMetadata } from "@/content/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Experience",
-  description:
-    "Dinupa Devinda's experience at Scicom MSC Berhad, Sri Lanka Telecom, and Variosystems, across AI/ML software engineering, embedded systems, and automation.",
-  alternates: { canonical: "/experience/" }
-};
+export const metadata = pageMetadata(
+  "Experience",
+  "Dinupa Devinda's experience at Scicom MSC Berhad, Sri Lanka Telecom, and Variosystems, across AI/ML software engineering, embedded systems, and automation.",
+  "/experience/"
+);
 
 export default function ExperiencePage() {
   return (
