@@ -43,6 +43,10 @@ export type Project = {
   datasetUrl?: string;
   media?: ProjectMedia;
   limitations?: string;
+  /** One line of measured outcome, shown in the project index. */
+  result?: string;
+  /** Has its own page at /projects/<slug>/. */
+  caseStudy?: boolean;
   presentation?: "compact";
   layout?: "wide";
   priority: number;
@@ -101,7 +105,9 @@ const projectEntries: Project[] = [
     },
     limitations:
       "Personal portfolio assistant used to practice retrieval, evaluation, and serverless AI integration.",
-    priority: 0,
+    caseStudy: true,
+    result: "Keyword retrieval finds the right source for all 20 questions in the offline test set.",
+    priority: 3,
     featured: true
   },
   {
@@ -152,7 +158,7 @@ const projectEntries: Project[] = [
       "TypeScript"
     ],
     metrics: [
-      { label: "Model", value: "63.49M parameters", detail: "Manual PyTorch implementation." },
+      { label: "Model", value: "38.3M parameters", detail: "Manual PyTorch implementation." },
       { label: "Checkpoint", value: "242 MB", detail: "Inference-only artifact stored in S3." },
       { label: "Context", value: "512 chars", detail: "Character-level vocabulary with 243 tokens." },
       { label: "AWS workflow", value: "S3, EC2, SageMaker", detail: "SageMaker used for artifact validation, EC2 used for the live demo." }
@@ -167,7 +173,9 @@ const projectEntries: Project[] = [
     },
     limitations:
       "CPU-hosted demo with short generation limits, so it is useful for testing the idea but not meant to behave like a large production LLM.",
-    priority: 0.5,
+    caseStudy: true,
+    result: "38.3 million trainable parameters, 12 layers, 512 characters of context.",
+    priority: 1,
     featured: true
   },
   {
@@ -224,7 +232,9 @@ const projectEntries: Project[] = [
     },
     limitations:
       "Designed as a local GPT-2-small workbench. The portfolio shows saved examples instead of exposing the full dashboard publicly.",
-    priority: 0.75,
+    caseStudy: true,
+    result: "Ten candidate attention heads tested on 24 new cases. None passed, and the result is published as it is.",
+    priority: 2,
     featured: true
   },
   {
@@ -244,13 +254,15 @@ const projectEntries: Project[] = [
     repoUrl: "https://github.com/Dinuxd/vehicular-black-box-violation-detector",
     media: {
       type: "video",
-      src: "/data/projects/FYP.mp4",
+      src: "/data/projects/FYP-h264.mp4",
       alt: "Vehicular Black Box FYP demo video",
       poster: "/data/projects/FYP-poster.jpg"
     },
     limitations:
       "Prototype with validation notes and limitations documented.",
-    priority: 1,
+    caseStudy: true,
+    result: "Final-year project by a team of three. I built the machine learning models and their Raspberry Pi packages.",
+    priority: 0,
     featured: true
   },
   {
@@ -276,7 +288,8 @@ const projectEntries: Project[] = [
     },
     limitations:
       "Metrics and recall notes are documented in the GitHub repo.",
-    priority: 2,
+    result: "Precision 0.78, recall 0.48 on 9,062 test images.",
+    priority: 4,
     featured: true
   },
   {
@@ -302,7 +315,8 @@ const projectEntries: Project[] = [
     },
     limitations:
       "Internal metrics are strong; field validation is the next step.",
-    priority: 3,
+    result: "Precision and recall 0.998 on an internal test split. Not yet validated on the road.",
+    priority: 5,
     featured: true
   },
   {
@@ -328,7 +342,8 @@ const projectEntries: Project[] = [
     },
     limitations:
       "Prototype module with validation limits stated.",
-    priority: 4,
+    result: "Audio model F1 0.83. IMU model F1 0.95, on a small dataset with one crash segment.",
+    priority: 6,
     featured: true
   },
   {
@@ -354,7 +369,8 @@ const projectEntries: Project[] = [
     },
     limitations:
       "Recall-focused prototype with false-positive tradeoffs documented in the repository.",
-    priority: 5,
+    result: "Recall 0.98 and precision 0.51 in internal validation. Tuned to miss few lane changes, so it raises false alarms.",
+    priority: 7,
     featured: true
   },
   {
@@ -380,7 +396,8 @@ const projectEntries: Project[] = [
     },
     limitations:
       "High precision prototype; recall still needs improvement before real safety use.",
-    priority: 6,
+    result: "Precision 0.93, recall 0.51 for aggressive driving in final validation.",
+    priority: 8,
     featured: true
   },
   {
@@ -399,7 +416,7 @@ const projectEntries: Project[] = [
     ],
     repoUrl: "https://github.com/Dinuxd/MQTTS_SLT",
     presentation: "compact",
-    priority: 7
+    priority: 9
   },
   {
     slug: "industrial-machine-monitoring",
@@ -420,7 +437,7 @@ const projectEntries: Project[] = [
       src: "/data/projects/machine_monitoring.jpg",
       alt: "Industrial machine monitoring hardware prototype"
     },
-    priority: 9
+    priority: 10
   },
   {
     slug: "atm-room-monitoring-ir-ac-control",
@@ -441,7 +458,7 @@ const projectEntries: Project[] = [
       src: "/data/projects/atm_control.jpg",
       alt: "ATM room monitoring and IR AC control prototype"
     },
-    priority: 10
+    priority: 11
   },
   {
     slug: "servicelink",
@@ -460,11 +477,11 @@ const projectEntries: Project[] = [
     repoUrl: "https://github.com/Dinuxd/Servicelink",
     media: {
       type: "video",
-      src: "/data/projects/servicelink.mp4",
+      src: "/data/projects/servicelink-h264.mp4",
       alt: "ServiceLink marketplace demo video",
       poster: "/data/projects/servicelink-poster.jpg"
     },
-    priority: 11
+    priority: 12
   },
   {
     slug: "brms-boarding-room-management-api",
@@ -482,7 +499,7 @@ const projectEntries: Project[] = [
     ],
     repoUrl: "https://github.com/Dinuxd/brms-spring-boot-api",
     presentation: "compact",
-    priority: 8
+    priority: 13
   },
   {
     slug: "edupress-store",
@@ -505,7 +522,7 @@ const projectEntries: Project[] = [
       alt: "EduPress store demo video",
       poster: "/data/projects/edupress_demo-poster.jpg"
     },
-    priority: 12
+    priority: 14
   },
   {
     slug: "smart-fish-habitat",
@@ -528,7 +545,7 @@ const projectEntries: Project[] = [
       alt: "Smart Fish Habitat Management System demo video",
       poster: "/data/projects/smart_fish_habitat-poster.jpg"
     },
-    priority: 13
+    priority: 15
   },
   {
     slug: "agv",
@@ -551,7 +568,7 @@ const projectEntries: Project[] = [
       poster: "/data/projects/agv-poster.jpg"
     },
     linkedinUrl: "https://www.linkedin.com/posts/dinupadevinda_im-happy-to-share-this-automated-guided-activity-7239268930567950336-hoXd",
-    priority: 14
+    priority: 16
   },
   {
     slug: "automated-pcb-conveyor",
@@ -572,7 +589,7 @@ const projectEntries: Project[] = [
       src: "/data/projects/smt_conveyor.jpg",
       alt: "Automated PCB conveyor system prototype"
     },
-    priority: 15
+    priority: 17
   },
   {
     slug: "flame-treatment-automation-upgrade",
@@ -594,7 +611,7 @@ const projectEntries: Project[] = [
       alt: "FLG 201 flame-treatment automation upgrade demo video",
       poster: "/data/projects/flame_treatment-poster.jpg"
     },
-    priority: 16
+    priority: 18
   },
   {
     slug: "music-streaming-management-system",
@@ -611,7 +628,7 @@ const projectEntries: Project[] = [
       { label: "Focus", value: "Data workflows" }
     ],
     presentation: "compact",
-    priority: 17
+    priority: 19
   },
   {
     slug: "public-transport-file-database",
@@ -629,7 +646,7 @@ const projectEntries: Project[] = [
     ],
     repoUrl: "https://github.com/Dinuxd/public-transport-management-c",
     presentation: "compact",
-    priority: 18
+    priority: 20
   },
   {
     slug: "music-player-app",
@@ -652,7 +669,7 @@ const projectEntries: Project[] = [
       alt: "Music Player App demo video",
       poster: "/data/projects/music_player_demo-poster.jpg"
     },
-    priority: 20
+    priority: 22
   },
   {
     slug: "bandpass-filter-design",
@@ -673,7 +690,7 @@ const projectEntries: Project[] = [
       src: "/data/projects/bandpass_filter.jpg",
       alt: "Bandpass filter circuit project"
     },
-    priority: 21
+    priority: 23
   },
   {
     slug: "ds1302-rtc-assembly",
@@ -690,7 +707,7 @@ const projectEntries: Project[] = [
       { label: "Focus", value: "Low-level I/O" }
     ],
     presentation: "compact",
-    priority: 19
+    priority: 21
   }
 ];
 

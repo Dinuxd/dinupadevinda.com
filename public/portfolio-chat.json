@@ -1,5 +1,5 @@
 {
-  "updated": "2026-09-12",
+  "updated": "2026-12-24",
   "sourceSummary": "Portfolio site, CV/LinkedIn information provided by Dinupa Devinda, public GitHub repositories, and public LinkedIn project links.",
   "profile": {
     "name": "Dinupa Devinda",
@@ -36,7 +36,7 @@
     {
       "degree": "BSc Physical Sciences",
       "institution": "University of Kelaniya Sri Lanka",
-      "period": "2022 - 2026",
+      "period": "2023 - 2026",
       "subjectCombination": "Computer Science, Pure Mathematics, and Applied Mathematics",
       "notes": "Computer science and double mathematics background supporting programming, algorithms, modelling, and machine learning foundations."
     },
@@ -62,8 +62,8 @@
       "period": "Sep 2026 - Present",
       "location": "Sri Lanka",
       "workMode": "Hybrid",
-      "summary": "Joined Scicom MSC Berhad in September 2026 as a Trainee - Software Engineer (AI/ML). Specific responsibilities and employer project details have not been provided.",
-      "skills": []
+      "summary": "Works at Scicom MSC Berhad since September 2026 as a Trainee - Software Engineer (AI/ML). Developing an OCR pipeline using PP-OCRv6 with LLM API integration for field extraction and form automation, and building face identification pipelines using SCRFD detection, embeddings, and scalable similarity search for large face databases.",
+      "skills": ["OCR", "PP-OCRv6", "LLM APIs", "Face detection", "SCRFD", "Embeddings", "Similarity search"]
     },
     {
       "role": "Research and Development Engineering Intern",
@@ -105,7 +105,7 @@
       "summary": "Character-level GPT-style story generator built in PyTorch. The live portfolio demo is paused. Its deployment used a Cloudflare Worker proxy and a Dockerized FastAPI service on AWS EC2. The inference checkpoint is stored in Amazon S3 and was validated in an Amazon SageMaker notebook.",
       "areas": ["Language modelling", "PyTorch", "Model serving", "Cloud deployment", "AWS", "Docker"],
       "stack": ["PyTorch", "Transformer decoder", "Character tokenizer", "TinyStories", "FastAPI", "Docker", "AWS EC2", "Amazon S3", "Amazon SageMaker", "Cloudflare Workers", "TypeScript"],
-      "metrics": ["63.49M parameters", "242 MB inference checkpoint", "512-character context window", "243-character vocabulary"],
+      "metrics": ["38.3M trainable parameters", "12 transformer layers with 8 attention heads", "242 MB inference checkpoint", "512-character context window", "243-character vocabulary"],
       "link": "https://github.com/Dinuxd/GPT_build",
       "dataset": "TinyStories dataset from Hugging Face. The dataset is cited, not copied into GitHub.",
       "limitations": "The hosted demo ran on CPU with short output limits and is currently paused. The project code remains available on GitHub."
@@ -123,7 +123,7 @@
     {
       "title": "Vehicular Black Box: Vehicle Violation Detector",
       "type": "Final-year integrated ML and embedded system",
-      "summary": "Raspberry Pi based vehicle black-box prototype combining camera, audio, IMU, GPS/GSM inputs, violation and driving-event modules, evidence upload, backend services, and a React dashboard.",
+      "summary": "Three-member final-year project. Dinupa built the machine learning models, tested the modules and packaged them for the Raspberry Pi; teammates led the backend, dashboard, GSM/LTE and hardware. Raspberry Pi based vehicle black-box prototype combining camera, audio, IMU, GPS/GSM inputs, violation and driving-event modules, evidence upload, backend services, and a React dashboard.",
       "areas": ["Computer vision", "Audio ML", "Sensor fusion", "Embedded systems", "Backend", "Full stack"],
       "stack": ["Raspberry Pi 4B", "Python", "TFLite", "ONNX", "NCNN", "Go", "PostgreSQL", "React", "TypeScript"],
       "link": "https://github.com/Dinuxd/vehicular-black-box-violation-detector",
@@ -135,7 +135,7 @@
       "summary": "Two-stage road-sign recognition pipeline. YOLO localizes candidate signs and an ONNX classifier separates speed limits, traffic lights, no-honking signs, and other signs for Raspberry Pi style deployment.",
       "areas": ["Computer vision", "Edge deployment"],
       "stack": ["YOLO", "ONNX Runtime", "NCNN", "OpenCV", "Python", "Raspberry Pi"],
-      "metrics": ["9,062 image test set", "NCNN/Raspberry Pi deployment work"],
+      "metrics": ["9,062 image test set", "End-to-end precision 0.78, recall 0.48, F1 0.60", "NCNN/Raspberry Pi deployment work"],
       "link": "https://github.com/Dinuxd/road-sign-detection-yolo-onnx"
     },
     {
@@ -161,7 +161,7 @@
       "summary": "Recall-focused lane-change detector using BMI160 accelerometer and gyroscope windows, motion features, and XGBoost on a public BYD driving-events dataset.",
       "areas": ["Sensor data", "Applied ML", "Dataset work"],
       "stack": ["XGBoost", "scikit-learn", "Python", "BMI160 IMU", "Zenodo", "Kaggle"],
-      "metrics": ["3.5-second IMU windows", "Recall 0.9809", "ROC AUC 0.9497"],
+      "metrics": ["3.5-second IMU windows", "Recall 0.98 in internal validation", "Precision 0.51 in internal validation, so false alarms are expected", "ROC AUC 0.95"],
       "link": "https://github.com/Dinuxd/lane-change-detection-imu"
     },
     {
@@ -170,7 +170,7 @@
       "summary": "Sensor-based model for classifying normal versus aggressive driving behavior using yaw-rate and acceleration windows, model comparison, and Optuna-tuned XGBoost.",
       "areas": ["Sensor data", "Applied ML"],
       "stack": ["XGBoost", "Optuna", "scikit-learn", "Python", "IMU windows"],
-      "metrics": ["2-second IMU windows", "ROC AUC 0.862"],
+      "metrics": ["2-second IMU windows", "ROC AUC 0.862", "Aggressive-class precision 0.93 and recall 0.51 in final validation"],
       "link": "https://github.com/Dinuxd/aggressive-driving-detection-imu"
     },
     {

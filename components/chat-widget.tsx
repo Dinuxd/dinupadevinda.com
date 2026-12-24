@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { Bot, ExternalLink, FileText, Loader2, MessageCircle, Send, X } from "lucide-react";
+import { MessageCircle, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 type ChatSource = {
@@ -30,6 +30,8 @@ type ChatResponse = {
 const chatApiUrl = process.env.NEXT_PUBLIC_CHAT_API_URL ?? "";
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 const verificationTimeoutMs = 15_000;
+/** Once Cloudflare shows a checkbox, a person needs time to notice and tick it. */
+const interactiveTimeoutMs = 120_000;
 const chatTimeoutMs = 45_000;
 const preparedTokenLifetimeMs = 240_000;
 
@@ -49,6 +51,8 @@ declare global {
           callback?: (token: string) => void;
           "error-callback"?: () => void;
           "expired-callback"?: () => void;
+          "before-interactive-callback"?: () => void;
+          "after-interactive-callback"?: () => void;
         }
       ) => TurnstileWidgetId;
       execute: (widgetId: TurnstileWidgetId) => void;
@@ -70,7 +74,7 @@ const samplePrompts = [
 const initialMessage: ChatMessage = {
   id: 1,
   role: "assistant",
-  text: "Hi, I can answer questions about Dinupa's projects, skills, education, experience, and contact details."
+  text: "Ask me about Dinupa's projects, skills, education or experience. I answer from his portfolio notes and link the sources."
 };
 
 function FormattedMessage({ text }: { text: string }) {
@@ -157,7 +161,7 @@ function renderInlineText(text: string): ReactNode[] {
 
     if (match[2]) {
       nodes.push(
-        <strong key={`strong-${match.index}`} className="font-semibold text-white">
+        <strong key={`strong-${match.index}`}>
           {match[2]}
         </strong>
       );
@@ -174,7 +178,7 @@ function renderInlineText(text: string): ReactNode[] {
           href={match[4]}
           target={match[4].startsWith("http") ? "_blank" : undefined}
           rel={match[4].startsWith("http") ? "noopener noreferrer" : undefined}
-          className="font-semibold text-signal-cyan underline decoration-signal-cyan/40 underline-offset-4 hover:text-white"
+         
         >
           {match[3]}
         </a>
@@ -189,7 +193,7 @@ function renderInlineText(text: string): ReactNode[] {
             href={value}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-signal-cyan underline decoration-signal-cyan/40 underline-offset-4 hover:text-white"
+           
           >
             {value}
           </a>
@@ -206,7 +210,7 @@ function renderInlineText(text: string): ReactNode[] {
         <a
           key={`email-${match.index}`}
           href={`mailto:${match[6]}`}
-          className="font-semibold text-signal-cyan underline decoration-signal-cyan/40 underline-offset-4 hover:text-white"
+         
         >
           {match[6]}
         </a>
@@ -308,6 +312,7 @@ export function ChatWidget() {
   const [messages, setMessages] = useState<ChatMessage[]>([initialMessage]);
   const [input, setInput] = useState("");
   const [requestStage, setRequestStage] = useState<"verifying" | "answering" | null>(null);
+  const [needsCheck, setNeedsCheck] = useState(false);
   const isLoading = requestStage !== null;
   const nextId = useRef(2);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -322,6 +327,12 @@ export function ChatWidget() {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, isLoading]);
+
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener("portfolio-chat:open", open);
+    return () => window.removeEventListener("portfolio-chat:open", open);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) {
@@ -415,7 +426,7 @@ export function ChatWidget() {
           id: nextId.current++,
           role: "assistant",
           text: verifying
-            ? "Verification didn't finish. Please try sending your question again."
+            ? "The security check didn't finish, so your question wasn't sent. Please try again, or email dwmddevinda@gmail.com."
             : rateLimited
             ? "The chat has received several questions in a short time. Please wait a minute and try again."
             : "I could not reach the chat backend right now. Please try again later, or use the contact links on the site."
@@ -451,6 +462,7 @@ export function ChatWidget() {
       throw new Error("Turnstile is not ready.");
     }
 
+    let extendTimeout = () => {};
     if (!turnstileWidgetId.current) {
       turnstileWidgetId.current = turnstile.render(container, {
         sitekey: turnstileSiteKey,
@@ -466,7 +478,12 @@ export function ChatWidget() {
           turnstileTokenResolver.current?.reject(new Error("Turnstile verification failed."));
           turnstileTokenResolver.current = null;
         },
-        "expired-callback": () => turnstileTokenResolver.current?.reject(new Error("Turnstile token expired."))
+        "expired-callback": () => turnstileTokenResolver.current?.reject(new Error("Turnstile token expired.")),
+        "before-interactive-callback": () => {
+          setNeedsCheck(true);
+          extendTimeout();
+        },
+        "after-interactive-callback": () => setNeedsCheck(false)
       });
     }
 
@@ -475,7 +492,12 @@ export function ChatWidget() {
     try {
       return await new Promise<string>((resolve, reject) => {
         turnstileTokenResolver.current = { resolve, reject };
-        timeout = window.setTimeout(() => reject(new Error("Verification timed out.")), verificationTimeoutMs);
+        const startTimeout = (duration: number) => {
+          window.clearTimeout(timeout);
+          timeout = window.setTimeout(() => reject(new Error("Verification timed out.")), duration);
+        };
+        extendTimeout = () => startTimeout(interactiveTimeoutMs);
+        startTimeout(verificationTimeoutMs);
         turnstile.reset(widgetId);
         turnstile.execute(widgetId);
       });
@@ -483,9 +505,16 @@ export function ChatWidget() {
       window.clearTimeout(timeout);
       turnstileTokenResolver.current = null;
       turnstileWidgetId.current = null;
+      setNeedsCheck(false);
       turnstile.remove(widgetId);
     }
   }, []);
+
+  useEffect(() => {
+    if (isOpen) return;
+    turnstileTokenResolver.current?.reject(new Error("Chat closed."));
+    preparedToken.current = null;
+  }, [isOpen]);
 
   useEffect(() => {
     if (!turnstileSiteKey || !isOpen || preparedToken.current || requestStage !== null) return;
@@ -497,157 +526,106 @@ export function ChatWidget() {
   }, [getTurnstileToken, isOpen, requestStage]);
 
   return (
-    <div className="portfolio-chat-root flex max-w-[calc(100vw-2rem)] flex-col items-end gap-3">
-      {turnstileSiteKey ? <div ref={turnstileContainerRef} className="empty:hidden" /> : null}
+    <div className="chat-root">
       <AnimatePresence>
-      {isOpen ? (
-        <motion.section
-          initial={{ opacity: 0, y: reducedMotion ? 0 : 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: reducedMotion ? 0 : 10 }}
-          transition={{ duration: reducedMotion ? 0 : .18 }}
-          id="portfolio-chat-panel"
-          aria-label="Portfolio chat"
-          className="flex h-[min(620px,calc(100vh-7rem))] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-cyan-300/20 bg-graphite-950/95 shadow-2xl shadow-black/70 backdrop-blur-2xl"
-        >
-          <div className="flex items-center justify-between border-b border-cyan-300/12 bg-graphite-950/95 px-4 py-3">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-md border border-signal-cyan/40 bg-signal-cyan/10 text-signal-cyan shadow-glow">
-                <Bot aria-hidden="true" className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-white">Ask about Dinupa</p>
-                <p className="text-xs text-slate-400">Projects, skills, education, contact</p>
-              </div>
-            </div>
-            <button
-              type="button"
-              aria-label="Close chat"
-              className="focus-ring rounded-md p-2 text-slate-300 transition hover:bg-white/10 hover:text-white"
-              onClick={() => setIsOpen(false)}
-            >
-              <X aria-hidden="true" className="h-5 w-5" />
-            </button>
-          </div>
-
-          <div
-            className="flex-1 space-y-3 overflow-y-auto bg-graphite-950/95 px-4 py-4"
-            aria-live="polite"
+        {isOpen ? (
+          <motion.section
+            initial={{ opacity: 0, y: reducedMotion ? 0 : 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: reducedMotion ? 0 : 10 }}
+            transition={{ duration: reducedMotion ? 0 : 0.18 }}
+            id="portfolio-chat-panel"
+            aria-label="Portfolio assistant"
+            className="chat-panel"
           >
-            {messages.length === 1 ? (
-              <div className="flex flex-wrap gap-2">
-                {samplePrompts.map((prompt) => (
-                  <button
-                    key={prompt}
-                    type="button"
-                    className="focus-ring rounded-md border border-cyan-300/14 bg-cyan-300/5 px-3 py-2 text-left text-xs text-slate-200 transition hover:border-signal-cyan/70 hover:bg-cyan-300/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
-                    onClick={() => void ask(prompt)}
-                    disabled={isLoading}
-                  >
-                    {prompt}
-                  </button>
-                ))}
+            <header className="chat-head">
+              <div>
+                <h2>Ask about my work</h2>
+                <p>AI answers, with sources</p>
               </div>
-            ) : null}
+              <button type="button" aria-label="Close chat" onClick={() => setIsOpen(false)}>
+                <X aria-hidden="true" size={20} />
+              </button>
+            </header>
 
-            {messages.map((message) => (
-              <article
-                key={message.id}
-                className={[
-                  "max-w-[92%] rounded-md border px-3 py-2 text-sm leading-6",
-                  message.role === "user"
-                    ? "ml-auto border-signal-cyan/45 bg-signal-cyan/16 text-white shadow-glow"
-                    : "mr-auto border-cyan-300/14 bg-graphite-900/95 text-slate-100"
-                ].join(" ")}
-              >
-                <FormattedMessage text={message.text} />
-                {message.sources && message.sources.length > 0 ? (
-                  <div className="mt-3 border-t border-white/10 pt-3">
-                    <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-                      <FileText aria-hidden="true" className="h-3.5 w-3.5" />
-                      Portfolio sources
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {message.sources.map((source) =>
-                        source.url && isTrustedChatHref(source.url) ? (
-                          <a
-                            key={source.id}
-                            href={source.url}
-                            target={source.url.startsWith("http") ? "_blank" : undefined}
-                            rel={source.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                            title={source.preview}
-                            className="focus-ring inline-flex max-w-full items-center gap-1.5 rounded border border-signal-cyan/25 bg-signal-cyan/10 px-2 py-1 text-xs font-medium text-signal-cyan transition hover:border-signal-cyan hover:text-white"
-                          >
-                            <span className="truncate">{source.title}</span>
-                            {source.url.startsWith("http") ? (
-                              <ExternalLink aria-hidden="true" className="h-3 w-3 shrink-0" />
-                            ) : null}
-                          </a>
-                        ) : (
-                          <span
-                            key={source.id}
-                            title={source.preview}
-                            className="max-w-full truncate rounded border border-cyan-300/12 bg-cyan-300/5 px-2 py-1 text-xs text-slate-300"
-                          >
-                            {source.title}
-                          </span>
-                        )
-                      )}
+            <div className="chat-log" aria-live="polite">
+              {messages.map((message) => (
+                <article key={message.id} className="chat-message" data-role={message.role}>
+                  <FormattedMessage text={message.text} />
+                  {message.sources && message.sources.length > 0 ? (
+                    <div className="chat-sources">
+                      <p>Sources</p>
+                      <ul>
+                        {message.sources.map((source) => (
+                          <li key={source.id} title={source.preview}>
+                            {source.url && isTrustedChatHref(source.url) ? (
+                              <a
+                                href={source.url}
+                                target={source.url.startsWith("http") ? "_blank" : undefined}
+                                rel={source.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                              >
+                                {source.title}
+                              </a>
+                            ) : (
+                              source.title
+                            )}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  </div>
-                ) : null}
-              </article>
-            ))}
+                  ) : null}
+                </article>
+              ))}
+              {messages.length === 1 ? (
+                <div className="chat-prompts">
+                  {samplePrompts.map((prompt) => (
+                    <button key={prompt} type="button" onClick={() => void ask(prompt)} disabled={isLoading}>
+                      {prompt}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+              {isLoading ? (
+                <p role="status">
+                  {needsCheck ? "Waiting for the check below." : requestStage === "verifying" ? "Checking the connection…" : "Looking through the notes…"}
+                </p>
+              ) : null}
+              <div ref={messagesEndRef} />
+            </div>
 
-            {isLoading ? (
-              <div className="mr-auto flex items-center gap-2 rounded-md border border-cyan-300/14 bg-graphite-900/95 px-3 py-2 text-sm text-slate-300">
-                <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
-                {requestStage === "verifying" ? "Verifying…" : "Thinking"}
-              </div>
-            ) : null}
-            <div ref={messagesEndRef} />
-          </div>
+            {/* The security box has to live inside the panel. Above it, the box ends up off screen. */}
+            <div className="chat-check" hidden={!needsCheck}>
+              <p>Please tick the box to show you’re a person, then I can answer.</p>
+              <div ref={turnstileContainerRef} />
+            </div>
 
-          <form onSubmit={handleSubmit} className="border-t border-cyan-300/12 bg-graphite-950/95 p-3">
-            <div className="flex items-end gap-2">
-              <label htmlFor="portfolio-chat-question" className="sr-only">
-                Ask a question
-              </label>
+            <form onSubmit={handleSubmit} className="chat-form">
+              <label htmlFor="portfolio-chat-question" className="sr-only">Your question</label>
               <textarea
                 id="portfolio-chat-question"
                 value={input}
-                onChange={(event) => setInput(event.target.value.slice(0, 500))}
+                maxLength={500}
+                onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleInputKeyDown}
-                placeholder="Ask a portfolio question..."
+                placeholder="Type a question"
                 rows={2}
-                className="focus-ring min-h-11 flex-1 resize-none rounded-md border border-cyan-300/14 bg-graphite-900/95 px-3 py-2 text-sm text-white placeholder:text-slate-500"
                 disabled={isLoading}
               />
-              <button
-                type="submit"
-                aria-label="Send question"
-                className="focus-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-signal-cyan bg-signal-cyan text-graphite-950 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
-                disabled={isLoading || !input.trim()}
-              >
-                <Send aria-hidden="true" className="h-4 w-4" />
-              </button>
-            </div>
-            <p className="mt-2 text-right text-xs text-slate-500">{input.length}/500</p>
-          </form>
-        </motion.section>
-      ) : null}
+              <button type="submit" className="button" disabled={isLoading || !input.trim()}>Send</button>
+            </form>
+          </motion.section>
+        ) : null}
       </AnimatePresence>
 
       <button
         type="button"
-        className="focus-ring inline-flex h-12 items-center gap-2 rounded-md border border-signal-cyan bg-gradient-to-r from-signal-cyan to-signal-green px-4 text-sm font-semibold text-graphite-950 shadow-2xl shadow-black/30 transition hover:-translate-y-0.5 hover:from-white hover:to-signal-cyan"
-        aria-label={isOpen ? "Close portfolio chat" : "Ask about my projects"}
+        className="chat-toggle"
         onClick={() => setIsOpen((current) => !current)}
         aria-expanded={isOpen}
         aria-controls="portfolio-chat-panel"
       >
-        <MessageCircle aria-hidden="true" className="h-5 w-5" />
-        <span>Ask about my projects</span>
+        {isOpen ? <X aria-hidden="true" size={20} /> : <MessageCircle aria-hidden="true" size={20} />}
+        <span>{isOpen ? "Close" : "Ask about my work"}</span>
       </button>
     </div>
   );

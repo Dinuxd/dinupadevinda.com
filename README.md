@@ -43,3 +43,13 @@ pnpm.cmd --dir tinystories-worker\tinystories-gpt-proxy test
 ## Notes
 
 Secrets live in Cloudflare Worker secrets or local env files. Local env files, model artifacts, dependencies, and build outputs stay out of Git.
+
+## Homepage figures
+
+The figures use saved output from the real models. Nothing in them is illustrative.
+
+- `content/figures/lane-change.json`: three drives from the BYD Atto IMU dataset. Each was scored by the lane-change pipeline retrained with that drive left out, so these scores differ from the released model card. An alarm counts as correct within 1.75 s of a marked event.
+- `content/figures/tinystories.json`: text sampled from the trained checkpoint (seed 42, top-k 40) with per-character probabilities.
+- `components/figures/static-figures.tsx`: precision and recall from each module's model card, and the intervals in `results/final_evaluation_v1.json` from the transformer-scope repository.
+
+`FYP-h264.mp4` and `servicelink-h264.mp4` are H.264 copies of the HEVC originals, which many browsers cannot play.

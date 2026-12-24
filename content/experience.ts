@@ -4,9 +4,12 @@ export const experience = [
     role: "Trainee - Software Engineer (AI/ML)",
     period: "Sep 2026 - Present",
     location: "Sri Lanka, Hybrid",
-    summary: "Joined Scicom MSC Berhad in September 2026 as a Trainee - Software Engineer (AI/ML).",
-    highlights: [],
-    stack: []
+    summary: "Document understanding and face identification, from model choice to working pipelines.",
+    highlights: [
+      "Developing an OCR pipeline with PP-OCRv6 and LLM APIs that extracts fields from documents and fills in forms.",
+      "Building face identification pipelines with SCRFD detection, embeddings, and similarity search that scales to large face databases."
+    ],
+    stack: ["PP-OCRv6", "LLM APIs", "SCRFD", "Face embeddings", "Similarity search"]
   },
   {
     organization: "Sri Lanka Telecom",
@@ -48,7 +51,7 @@ export const education = [
   {
     title: "BSc Physical Sciences - Computer Science, Pure Mathematics, and Applied Mathematics",
     institution: "University of Kelaniya",
-    period: "2022 - 2026",
+    period: "2023 - 2026",
     detail: "Computer science and double mathematics background supporting programming, algorithms, modelling, and machine learning foundations."
   },
   {
