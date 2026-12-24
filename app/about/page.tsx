@@ -15,7 +15,7 @@ export default function AboutPage() {
     <div>
       <PageHead
         title="An engineer who came to machine learning through hardware"
-        lead="I studied electrical engineering at SLIIT, and computer science and mathematics at the University of Kelaniya, at the same time."
+        lead="I studied electrical engineering at SLIIT, and computer science and mathematics at the University of Kelaniya."
         panel={<Image className="hero-photo" src={profile.portrait} alt="Dinupa Devinda" width={1254} height={1254} priority />}
       >
         <div className="actions">
