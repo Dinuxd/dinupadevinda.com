@@ -32,7 +32,7 @@ export function StoryFigure() {
         <div>
           <h3>Where the model hesitates</h3>
           <p>
-            It writes one character at a time. Darker yellow means it was less sure. It gives the first letter
+            It writes one character at a time. Darker shading means it was less sure. It gives the first letter
             of a word {Math.round(data.firstLetter * 100)}% on average, and the letters after it {Math.round(data.laterLetters * 100)}%.
           </p>
         </div>
@@ -49,7 +49,7 @@ export function StoryFigure() {
         <span className="story-prompt">{story.prompt}</span>
         {story.chars.map(([value, probability], index) => (
           <span key={index} data-i={index} data-on={index === current || undefined}
-            style={{ backgroundColor: `rgb(240 190 40 / ${(Math.pow(1 - probability, 1.15) * 0.95).toFixed(2)})` }}>{value}</span>
+            style={{ backgroundColor: `color-mix(in srgb, var(--heat) ${Math.round(Math.pow(1 - probability, 1.15) * 95)}%, transparent)` }}>{value}</span>
         ))}
       </p>
 

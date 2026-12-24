@@ -27,6 +27,9 @@ const small = new Set([
   "public-transport-file-database", "music-player-app", "bandpass-filter-design", "ds1302-rtc-assembly"
 ]);
 
+/** Stops "GPT-2" breaking after its hyphen. */
+const keepTogether = (title: string) => title.replace(/-(?=\d)/g, "-\u2060");
+
 const isModel = (project: Project) => modelScores.some((item) => item.slug === project.slug);
 
 function Links({ project }: { project: Project }) {
@@ -80,7 +83,7 @@ function Rows({ projects }: { projects: Project[] }) {
       {projects.map((project) => (
         <li key={project.slug} id={project.slug}>
           <div className="project-main">
-            <h3>{project.caseStudy ? <Link href={`/projects/${project.slug}/`}>{project.title}</Link> : project.title}</h3>
+            <h3>{project.caseStudy ? <Link href={`/projects/${project.slug}/`}>{keepTogether(project.title)}</Link> : project.title}</h3>
             <p>{project.summary}</p>
             {project.result ? <p className="project-result">{project.result}</p> : null}
             <p className="project-stack">{project.stack.slice(0, 7).join(", ")}</p>

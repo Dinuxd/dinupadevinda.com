@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AskButton } from "@/components/ask-button";
+import { HeroTrace } from "@/components/figures/hero-trace";
 import { LaneChangeFigure } from "@/components/figures/lane-change-figure";
-import { HeadsForest, ModelScores } from "@/components/figures/static-figures";
+import { HeadsForest } from "@/components/figures/static-figures";
 import { StoryFigure } from "@/components/figures/story-figure";
 import { MediaButton } from "@/components/media-button";
-import { RagWalkthrough } from "@/components/rag-walkthrough";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
@@ -20,47 +20,47 @@ const hardwareNames: Record<string, string> = {
 
 export default function HomePage() {
   return (
-    <>
-      <section className="hero wrap">
-        <div>
-          <h1>Dinupa Devinda builds machine learning for cameras, microphones, motion sensors and text.</h1>
+    <div>
+      <section className="hero split">
+        <div className="split-text">
+          <h1>Dinupa Devinda</h1>
+          <p className="hero-line">I build machine learning for cameras, microphones, motion sensors and text.</p>
           <p className="lead">
-            I’m a trainee software engineer (AI/ML) at Scicom, working on document OCR and face identification.
-            For my final-year project I trained the models for a Raspberry Pi that notices risky driving.
+            Trainee software engineer (AI/ML) at Scicom, working on document OCR and face identification.
           </p>
           <div className="actions">
-            <Link className="button" href="#work">See the work</Link>
-            <a className="button button-quiet hero-cv" href={profile.links.cv} download>Download CV</a>
+            <Link className="button" href="#work">See my work</Link>
+            <a className="button button-quiet" href={profile.links.cv} download>Download CV</a>
           </div>
         </div>
-        <div className="hero-portrait">
-          <Image src={profile.portrait} alt="Dinupa Devinda" width={1254} height={1254} priority />
+        <div className="split-panel">
+          <Image className="hero-photo" src={profile.portrait} alt="Dinupa Devinda" width={1254} height={1254} priority />
+        </div>
+        <HeroTrace />
+      </section>
+
+      <section id="work" className="band band-white">
+        <div className="wrap">
+          <div className="feature">
+            <div className="feature-text">
+              <h2><Link href="/projects/vehicular-black-box/">A black box that notices risky driving</Link></h2>
+              <p>
+                It watches, listens to and feels how a car is driven, then reports risky events to a web dashboard.
+                We were a team of three. I built the models and got them running on a Raspberry Pi.
+              </p>
+              <p className="tools">PyTorch, TensorFlow Lite, ONNX, NCNN, XGBoost</p>
+              <Link className="more" href="/projects/vehicular-black-box/">Read the case study</Link>
+            </div>
+            <MediaButton title="Vehicular Black Box" media={{ type: "video", src: "/data/projects/FYP-h264.mp4", alt: "Vehicular Black Box demo video", poster: "/data/projects/black-box-device.jpg" }} />
+          </div>
+          <LaneChangeFigure />
         </div>
       </section>
 
-      <div className="wrap"><LaneChangeFigure /></div>
-
-      <section id="work" className="wrap work">
-        <h2 className="section-title">Four projects, with the results left in</h2>
-
-        <article className="work-item">
-          <div className="work-text">
-            <h3><Link href="/projects/vehicular-black-box/">Vehicular Black Box</Link></h3>
-            <p>
-              A box on the dashboard that watches, listens to and feels how a car is driven, then reports risky
-              events to a web dashboard. We were a team of three. I built the models and got them running on
-              the Raspberry Pi.
-            </p>
-            <p className="tools">PyTorch, TensorFlow Lite, ONNX, NCNN, XGBoost</p>
-            <Link className="more" href="/projects/vehicular-black-box/">Read the case study</Link>
-            <MediaButton title="Vehicular Black Box" media={{ type: "video", src: "/data/projects/FYP-h264.mp4", alt: "Vehicular Black Box demo video", poster: "/data/projects/black-box-device.jpg" }} />
-          </div>
-          <ModelScores />
-        </article>
-
-        <article className="work-item">
-          <div className="work-text">
-            <h3><Link href="/projects/tinystories-gpt-story-generator/">A small GPT, written by hand</Link></h3>
+      <section className="band band-dark">
+        <div className="wrap feature feature-wide">
+          <div className="feature-text">
+            <h2><Link href="/projects/tinystories-gpt-story-generator/">A small GPT, written by hand</Link></h2>
             <p>
               I wrote the transformer in PyTorch, trained it on children’s stories, and served it from AWS. It
               has 38.3 million parameters and learned English one character at a time.
@@ -69,37 +69,39 @@ export default function HomePage() {
             <Link className="more" href="/projects/tinystories-gpt-story-generator/">Read the case study</Link>
           </div>
           <StoryFigure />
-        </article>
+        </div>
+      </section>
 
-        <article className="work-item">
-          <div className="work-text">
-            <h3><Link href="/projects/transformer-scope/">TransformerScope</Link></h3>
+      <section className="band band-white">
+        <div className="wrap feature feature-wide feature-flip">
+          <div className="feature-text">
+            <h2><Link href="/projects/transformer-scope/">Looking inside GPT-2</Link></h2>
             <p>
-              A workbench for opening up GPT-2 and testing which parts do what. I thought I had found the
-              attention head that knows capital cities. Then I ran a stricter test, and it failed.
+              I thought I had found the attention head that knows capital cities. Then I ran a stricter test, and
+              it failed. TransformerScope is the workbench I built to find out.
             </p>
             <p className="tools">PyTorch, Transformers, bootstrap statistics</p>
             <Link className="more" href="/projects/transformer-scope/">Read the case study</Link>
           </div>
           <HeadsForest />
-        </article>
-
-        <article className="work-item">
-          <div className="work-text">
-            <h3><Link href="/projects/ai-portfolio-assistant-rag/">The assistant on this site</Link></h3>
-            <p>
-              It looks up my project notes, answers only from what it finds, and links its sources. Step
-              through a saved search here, or ask it something yourself.
-            </p>
-            <p className="tools">Gemini, Cloudflare Workers, Vectorize, TypeScript</p>
-            <Link className="more" href="/projects/ai-portfolio-assistant-rag/">Read the case study</Link>
-            <AskButton>Ask the assistant</AskButton>
-          </div>
-          <div className="sheet"><RagWalkthrough /></div>
-        </article>
+        </div>
       </section>
 
-      <section className="wrap hardware">
+      <section className="band band-ask">
+        <div className="wrap">
+          <h2>Ask my assistant about any of this</h2>
+          <p>
+            It looks up my project notes, answers only from what it finds, and links its sources. I built it with
+            Gemini, Cloudflare Workers and Vectorize.
+          </p>
+          <div className="actions">
+            <AskButton>Ask a question</AskButton>
+            <Link className="button button-quiet" href="/projects/ai-portfolio-assistant-rag/">How it works</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap block hardware">
         <div className="title-row">
           <h2 className="section-title">Things I’ve wired up</h2>
           <Link className="more" href="/projects/">All {projects.length} projects</Link>
@@ -114,7 +116,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="wrap">
+      <section className="wrap block">
         <div className="title-row">
           <h2 className="section-title">Where I’ve worked</h2>
           <Link className="more" href="/experience/">Full experience</Link>
@@ -126,13 +128,13 @@ export default function HomePage() {
         </ol>
       </section>
 
-      <section className="wrap closing">
+      <section className="band band-dark band-close"><div className="wrap closing">
         <h2>Working on something similar? I’d like to hear about it.</h2>
         <div className="actions">
           <a className="button" href={profile.links.email}>Email me</a>
           <a className="button button-quiet" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-      </section>
-    </>
+      </div></section>
+    </div>
   );
 }

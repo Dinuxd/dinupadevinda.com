@@ -11,6 +11,8 @@ export type CaseStudy = {
   slug: string;
   title: string;
   lead: string;
+  /** The number shown large at the top, and what it counts. */
+  key: [string, string];
   facts: [string, string][];
   links: [string, string][];
   body: ReactNode;
@@ -23,6 +25,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "vehicular-black-box",
     title: "Vehicular Black Box",
     lead: "A Raspberry Pi in a car that watches, listens and feels for risky driving, then reports it to a web dashboard.",
+    key: ["62,187", "motion samples we recorded and published"],
     facts: [
       ["When", "November 2025 to May 2026"],
       ["Team", "Three people, final-year engineering project"],
@@ -84,6 +87,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "tinystories-gpt-story-generator",
     title: "A small GPT, written by hand",
     lead: "I wrote a transformer in PyTorch to understand how one works, trained it on short stories, and put it online.",
+    key: ["38.3M", "parameters, trained from scratch"],
     facts: [
       ["When", "August 2026"],
       ["Size", "38.3 million parameters, 12 layers, 8 heads"],
@@ -120,6 +124,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "transformer-scope",
     title: "TransformerScope",
     lead: "A local workbench for looking inside GPT-2 small, and an experiment that didn’t confirm what I hoped.",
+    key: ["0 of 10", "attention heads passed the stricter test"],
     facts: [
       ["When", "August 2026"],
       ["Model", "GPT-2 small: 12 layers, 144 attention heads"],
@@ -164,6 +169,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "ai-portfolio-assistant-rag",
     title: "The assistant on this site",
     lead: "A chatbot that answers questions about my work from my own notes, and shows where each answer came from.",
+    key: ["20 of 20", "test questions found the right notes"],
     facts: [
       ["When", "July 2026, still running"],
       ["Search", "By meaning and by keyword, combined"],

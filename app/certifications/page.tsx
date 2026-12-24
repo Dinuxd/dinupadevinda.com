@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { certifications, chessAchievements, honors } from "@/content/certifications";
 import { pageMetadata } from "@/content/page-metadata";
+import { PageHead } from "@/components/page-head";
 
 export const metadata = pageMetadata(
   "Certifications",
@@ -16,11 +17,9 @@ const courses = certifications.filter((item) => isCourse(item.issuer));
 
 export default function CertificationsPage() {
   return (
-    <section className="wrap page">
-      <header className="page-head">
-        <h1>Certifications and competitions</h1>
-        <p className="lead">Longer programmes first, then short courses, competitions and chess.</p>
-      </header>
+    <div>
+      <PageHead title="Certifications and competitions" lead="Longer programmes first, then short courses, competitions and chess." />
+      <section className="wrap page">
 
       <ul className="certificate-grid">
         {programmes.map((item) => (
@@ -61,6 +60,7 @@ export default function CertificationsPage() {
 
       <h2 className="section-title">Chess</h2>
       <ul className="plain-list">{chessAchievements.map((item) => <li key={item}>{item}</li>)}</ul>
-    </section>
+      </section>
+    </div>
   );
 }

@@ -2,7 +2,7 @@ export const siteUrl = "https://www.dinupadevinda.com";
 
 export const profile = {
   name: "Dinupa Devinda",
-  portrait: "/data/avatar/dinupa-devinda-portrait-original.jpg",
+  portrait: "/data/avatar/dinupa-devinda-portrait-studio.jpg",
   brand: "DD Dev Systems",
   role: "AI/ML Engineer | Software Engineer",
   location: "Colombo, Sri Lanka",

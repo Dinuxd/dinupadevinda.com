@@ -1,5 +1,6 @@
 import { experience } from "@/content/experience";
 import { pageMetadata } from "@/content/page-metadata";
+import { PageHead } from "@/components/page-head";
 
 export const metadata = pageMetadata(
   "Experience",
@@ -9,11 +10,9 @@ export const metadata = pageMetadata(
 
 export default function ExperiencePage() {
   return (
-    <section className="wrap page">
-      <header className="page-head">
-        <h1>Experience</h1>
-        <p className="lead">From factory machines, to connected devices, to machine learning.</p>
-      </header>
+    <div>
+      <PageHead title="Experience" lead="From factory machines, to connected devices, to machine learning." />
+      <section className="wrap page">
       <ol className="record-list">
         {experience.map((item) => (
           <li key={item.organization}>
@@ -28,6 +27,7 @@ export default function ExperiencePage() {
           </li>
         ))}
       </ol>
-    </section>
+      </section>
+    </div>
   );
 }

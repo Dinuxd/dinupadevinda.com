@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHead } from "@/components/page-head";
 import { caseStudies } from "@/content/case-studies";
 import { pageMetadata } from "@/content/page-metadata";
 
@@ -26,11 +27,9 @@ export default async function CaseStudyPage({ params }: Props) {
   const next = caseStudies[(index + 1) % caseStudies.length];
 
   return (
-    <article className="wrap page case">
-      <header className="page-head">
-        <h1>{study.title}</h1>
-        <p className="lead">{study.lead}</p>
-      </header>
+    <article className="case">
+      <PageHead title={study.title} lead={study.lead} panel={<p className="key-number"><strong>{study.key[0]}</strong>{study.key[1]}</p>} />
+      <div className="wrap page">
       <dl className="case-facts">
         {study.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         <div>
@@ -40,6 +39,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </dl>
       <div className="case-body">{study.body}</div>
       <p className="case-next">Next: <Link href={`/projects/${next.slug}/`}>{next.title}</Link></p>
+      </div>
     </article>
   );
 }
