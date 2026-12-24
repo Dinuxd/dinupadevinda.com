@@ -28,7 +28,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <article className="case">
-      <PageHead title={study.title} lead={study.lead} panel={<p className="key-number"><strong>{study.key[0]}</strong>{study.key[1]}</p>} />
+      <PageHead title={study.title} lead={study.lead} />
       <div className="wrap page">
       <dl className="case-facts">
         {study.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}

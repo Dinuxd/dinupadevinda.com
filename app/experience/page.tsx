@@ -11,7 +11,7 @@ export const metadata = pageMetadata(
 export default function ExperiencePage() {
   return (
     <div>
-      <PageHead title="Experience" lead="From factory machines, to connected devices, to machine learning." />
+      <PageHead title="Experience" lead="Two internships in electronics, and now machine learning at Scicom." />
       <section className="wrap page">
       <ol className="record-list">
         {experience.map((item) => (

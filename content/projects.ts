@@ -60,7 +60,7 @@ const projectEntries: Project[] = [
     role: "RAG and vector search",
     status: "Portfolio chatbot",
     summary:
-      "Portfolio chatbot that answers questions using Gemini, Cloudflare Workers, Vectorize, keyword retrieval, and clickable source links. A Dockerized local Python and Chroma workflow is included for learning and testing RAG concepts.",
+      "The chatbot on this site. It searches my project notes by meaning and by keyword, and links the notes it used.",
     domains: ["AI Systems", "Backend", "Full Stack", "Software"],
     stack: [
       "Gemini API",
@@ -106,7 +106,7 @@ const projectEntries: Project[] = [
     limitations:
       "Personal portfolio assistant used to practice retrieval, evaluation, and serverless AI integration.",
     caseStudy: true,
-    result: "Keyword retrieval finds the right source for all 20 questions in the offline test set.",
+    result: "Keyword search found the right note for all 20 test questions.",
     priority: 3,
     featured: true
   },
@@ -116,7 +116,7 @@ const projectEntries: Project[] = [
     role: "Small language model demo",
     status: "AWS deployment project",
     summary:
-      "A small story generator I built with a GPT-style decoder in PyTorch. I trained it on TinyStories using a character-level tokenizer and deployed it with FastAPI, Docker, AWS EC2, Amazon S3, and a Cloudflare Worker proxy.",
+      "A GPT-style model I wrote in PyTorch and trained on TinyStories, one character at a time. I served it with FastAPI and Docker on AWS EC2.",
     detailPoints: [
       {
         label: "Dataset",
@@ -184,11 +184,11 @@ const projectEntries: Project[] = [
     role: "Transformer analysis and evaluation tools",
     status: "Local LLM tooling project",
     summary:
-      "A local workbench for looking inside GPT-2-small predictions: tokenization, logit-lens traces, attention heads, ablations, activation patching, causal tracing, and saved experiment results.",
+      "A local tool for seeing how GPT-2 small reaches a prediction. You can read its guess after each layer, inspect the attention heads, and switch parts off.",
     detailPoints: [
       {
         label: "Purpose",
-        text: "Built to understand transformer behavior beyond normal LLM API usage. It focuses on next-token predictions, internal activations, attention patterns, and controlled interventions."
+        text: "I built it to understand what happens inside a transformer, which you can’t see through an LLM API."
       },
       {
         label: "Dashboard and CLI",
@@ -233,7 +233,7 @@ const projectEntries: Project[] = [
     limitations:
       "Designed as a local GPT-2-small workbench. The portfolio shows saved examples instead of exposing the full dashboard publicly.",
     caseStudy: true,
-    result: "Ten candidate attention heads tested on 24 new cases. None passed, and the result is published as it is.",
+    result: "I tested ten attention heads on 24 new cases. None passed, and I published that.",
     priority: 2,
     featured: true
   },
@@ -243,7 +243,7 @@ const projectEntries: Project[] = [
     role: "Integrated ML and embedded system",
     status: "FYP prototype",
     summary:
-      "Final-year vehicular black-box prototype built around Raspberry Pi hardware. It combines camera, audio, IMU, GPS/GSM inputs, violation and driving-event modules, evidence upload, backend services, and a React dashboard.",
+      "A box for cars, built around a Raspberry Pi, with cameras, a microphone, a motion sensor, GPS and a 4G link. It flags risky driving and sends the evidence to a web dashboard.",
     domains: ["Computer Vision", "Audio ML", "Sensor Fusion", "Embedded/IoT", "Backend", "Full Stack", "Edge AI"],
     stack: ["Raspberry Pi 4B", "Python", "TFLite", "ONNX", "NCNN", "Go", "PostgreSQL", "React", "TypeScript"],
     metrics: [
@@ -261,7 +261,7 @@ const projectEntries: Project[] = [
     limitations:
       "Prototype with validation notes and limitations documented.",
     caseStudy: true,
-    result: "Final-year project by a team of three. I built the machine learning models and their Raspberry Pi packages.",
+    result: "Final-year project, team of three. I built the machine learning models and packaged them for the Pi.",
     priority: 0,
     featured: true
   },
@@ -406,7 +406,7 @@ const projectEntries: Project[] = [
     role: "C/C++ IoT communication",
     status: "SLT R&D project",
     summary:
-      "C/C++ firmware work for ESP32-based edge devices using the A7680C 4G modem. It covers AT-command handling, MQTT/MQTTS, HTTP, SMTP, SMS, and call support for cellular IoT prototypes.",
+      "C/C++ firmware I wrote at Sri Lanka Telecom so an ESP32 can talk through a 4G modem. It handles MQTT, HTTP, email, SMS and calls.",
     domains: ["Embedded/IoT", "Software"],
     stack: ["C/C++", "ESP32", "A7680C", "MQTT/MQTTS", "HTTP", "SMTP", "SMS/call", "AT commands"],
     metrics: [
@@ -424,7 +424,7 @@ const projectEntries: Project[] = [
     role: "IoT telemetry and dashboard prototype",
     status: "SLT R&D prototype",
     summary:
-      "Telemetry prototype for monitoring industrial machine data over LTE. It collects sensor readings with ESP32 hardware, validates payloads, and publishes secure MQTTS JSON data to dashboards.",
+      "An ESP32 reads temperature and current sensors on a machine and sends the readings over 4G to a ThingsBoard dashboard, using encrypted MQTT.",
     domains: ["Embedded/IoT"],
     stack: ["ESP32", "A7680C", "ThingsBoard", "MQTTS", "MAX6675", "ACS712", "WebSocket MQTT"],
     metrics: [
@@ -445,7 +445,7 @@ const projectEntries: Project[] = [
     role: "Embedded IoT monitoring",
     status: "SLT R&D prototype",
     summary:
-      "ATM room monitoring prototype for temperature and humidity tracking. It also tests IR-based AC control logic with remote status reporting and telemetry debugging.",
+      "Tracks temperature and humidity in an ATM room and reports them remotely. I also tested controlling the air conditioner by infrared.",
     domains: ["Embedded/IoT"],
     stack: ["ESP32", "IR control", "Telemetry", "MQTT/HTTP", "Dashboard monitoring"],
     metrics: [
@@ -466,7 +466,7 @@ const projectEntries: Project[] = [
     role: "Full-stack developer",
     status: "Marketplace prototype",
     summary:
-      "Role-based service marketplace for local hiring workflows. It includes Spring Boot APIs, React pages, JWT authentication, service listings, bookings, categories, and messaging.",
+      "A site for finding and booking local services. People can list a service, take bookings and message each other.",
     domains: ["Full Stack", "Backend"],
     stack: ["Spring Boot", "React", "MongoDB", "MySQL", "JWT"],
     metrics: [
@@ -489,7 +489,7 @@ const projectEntries: Project[] = [
     role: "Backend API developer",
     status: "Backend project",
     summary:
-      "Java Spring Boot REST API for boarding-room management workflows. It uses Spring Data JPA, SQL Server configuration, environment-based settings, and H2-backed testing.",
+      "A REST API in Java for managing boarding rooms, with SQL Server behind it. The tests run on H2.",
     domains: ["Backend", "Software"],
     stack: ["Java", "Spring Boot", "REST APIs", "Spring Data JPA", "SQL Server", "H2"],
     metrics: [
@@ -507,7 +507,7 @@ const projectEntries: Project[] = [
     role: "Full-stack web developer",
     status: "Web platform",
     summary:
-      "PHP/MySQL web platform for a stationery store and print-on-demand workflow. It supports product browsing, PDF uploads, print-job pricing, and order collection.",
+      "A PHP and MySQL site for a stationery shop. Customers can browse products, upload a PDF to print, see the price and order.",
     domains: ["Full Stack"],
     stack: ["PHP", "MySQL", "JavaScript", "XAMPP"],
     metrics: [
@@ -530,7 +530,7 @@ const projectEntries: Project[] = [
     role: "Raspberry Pi automation and vision",
     status: "Smart aquarium project",
     summary:
-      "Automated aquarium management system using Raspberry Pi 4 for water-quality monitoring, scheduled feeding, slow water changing, filtration, aeration, and heating. The project also tested YOLOv11 fish detection and TensorFlow Lite vision work for visual water-quality assessment.",
+      "A Raspberry Pi 4 looks after an aquarium: it checks the water, feeds the fish, changes the water slowly, and runs the filter, aeration and heating. I also tried YOLOv11 for detecting fish and TensorFlow Lite for judging the water by camera.",
     domains: ["Embedded/IoT", "Computer Vision", "Software"],
     stack: ["Raspberry Pi 4", "Python", "DS18B20", "PH-4502C", "TensorFlow Lite", "YOLOv11", "Servo control", "Solenoid valves", "Relay control"],
     metrics: [
@@ -553,7 +553,7 @@ const projectEntries: Project[] = [
     role: "Mechatronics trainee project",
     status: "Factory automation",
     summary:
-      "Factory line-following AGV prototype built during mechatronics training. It combines Arduino control, motor drivers, encoders, IR line sensing, and ultrasonic collision avoidance.",
+      "A factory vehicle that follows a line on the floor and stops when something is in the way. I built it during my training at Variosystems.",
     domains: ["Embedded/IoT", "Hardware"],
     stack: ["Arduino Mega", "Pololu drivers", "IR sensors", "Encoders", "Ultrasonic"],
     metrics: [
@@ -576,7 +576,7 @@ const projectEntries: Project[] = [
     role: "Manufacturing automation project",
     status: "Variosystems trainee project",
     summary:
-      "Automation project for PCB movement on a manufacturing floor. The work focused on embedded control logic, sensing, and practical process-flow constraints.",
+      "Moves circuit boards along the production floor at Variosystems. I worked on the control code and sensing.",
     domains: ["Embedded/IoT", "Hardware"],
     stack: ["Embedded C/C++", "Sensors", "Automation", "Manufacturing"],
     metrics: [
@@ -597,7 +597,7 @@ const projectEntries: Project[] = [
     role: "Manufacturing automation project",
     status: "Variosystems trainee project",
     summary:
-      "Automation upgrade work for a flame-treatment process in electronics manufacturing. It combines control logic, hardware constraints, and reliability needs from the production floor.",
+      "An upgrade to the controls of a flame-treatment machine on the Variosystems production floor.",
     domains: ["Embedded/IoT", "Hardware"],
     stack: ["Automation", "Control logic", "Sensors", "Manufacturing"],
     metrics: [
@@ -619,13 +619,13 @@ const projectEntries: Project[] = [
     role: "Java application developer",
     status: "Academic software project",
     summary:
-      "Java-based management system for music streaming workflows. The project applies object-oriented programming, data handling, and basic application logic.",
+      "A university project in Java for managing music streaming data.",
     domains: ["Software"],
     stack: ["Java", "OOP", "Data handling"],
     metrics: [
       { label: "Language", value: "Java" },
       { label: "Design", value: "OOP application" },
-      { label: "Focus", value: "Data workflows" }
+      { label: "Focus", value: "Data handling" }
     ],
     presentation: "compact",
     priority: 19
@@ -636,7 +636,7 @@ const projectEntries: Project[] = [
     role: "C programming project",
     status: "Academic software project",
     summary:
-      "File-based database system in C for public transport records. It focuses on structured data, file operations, and command-line program logic.",
+      "A command-line program in C that keeps public transport records in files.",
     domains: ["Software"],
     stack: ["C", "File handling", "Data structures"],
     metrics: [
@@ -654,7 +654,7 @@ const projectEntries: Project[] = [
     role: "C#/.NET app developer",
     status: "Desktop app project",
     summary:
-      "C#/.NET desktop music player project. It focuses on interface logic, media handling, playback controls, and desktop application structure.",
+      "A desktop music player written in C# and .NET.",
     domains: ["Software"],
     stack: ["C#", ".NET", "Desktop app"],
     metrics: [
@@ -677,7 +677,7 @@ const projectEntries: Project[] = [
     role: "Electronics design project",
     status: "Academic electronics project",
     summary:
-      "Analog electronics project for designing a bandpass filter. It covers signal-conditioning concepts, frequency response, component selection, and practical circuit behavior.",
+      "An analogue circuit that passes one band of frequencies. The work was in choosing the components and studying the frequency response.",
     domains: ["Hardware"],
     stack: ["Analog electronics", "Filters", "Frequency response", "Circuit design"],
     metrics: [
@@ -698,7 +698,7 @@ const projectEntries: Project[] = [
     role: "Assembly mini project",
     status: "Electronics project",
     summary:
-      "Mini project using a DS1302 real-time clock module. It focuses on low-level programming, module communication, and basic electronics integration.",
+      "Assembly code that talks to a DS1302 real-time clock chip.",
     domains: ["Hardware", "Software"],
     stack: ["Assembly", "DS1302 RTC", "Embedded systems"],
     metrics: [

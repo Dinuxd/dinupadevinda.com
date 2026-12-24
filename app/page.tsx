@@ -15,7 +15,7 @@ const hardwareNames: Record<string, string> = {
   "industrial-machine-monitoring": "Machine monitor over 4G, Sri Lanka Telecom",
   "atm-room-monitoring-ir-ac-control": "ATM room climate control, Sri Lanka Telecom",
   agv: "Line-following factory vehicle, Variosystems",
-  "smart-fish-habitat": "Aquarium that feeds itself and counts its fish"
+  "smart-fish-habitat": "Aquarium that checks its water and feeds the fish"
 };
 
 export default function HomePage() {
@@ -45,7 +45,7 @@ export default function HomePage() {
             <div className="feature-text">
               <h2><Link href="/projects/vehicular-black-box/">A black box that notices risky driving</Link></h2>
               <p>
-                It watches, listens to and feels how a car is driven, then reports risky events to a web dashboard.
+                It uses cameras, a microphone and a motion sensor to spot risky driving, and reports it to a web dashboard.
                 We were a team of three. I built the models and got them running on a Raspberry Pi.
               </p>
               <p className="tools">PyTorch, TensorFlow Lite, ONNX, NCNN, XGBoost</p>

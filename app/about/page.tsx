@@ -29,7 +29,7 @@ export default function AboutPage() {
         <p>
           I started with circuits, firmware and factory machines. The signals those produced got me interested in
           models that could make sense of them, first motion and sound, then images and language. I still like to
-          build the whole thing: collect the data, train the model, and get it running somewhere real.
+          build the whole thing: collect the data, train the model, and get it running on a device or a server.
         </p>
         <p>
           Since September 2026 I’ve been a trainee software engineer (AI/ML) at Scicom MSC Berhad. Away from work I
@@ -40,7 +40,7 @@ export default function AboutPage() {
       <h2 className="section-title" id="education">Education</h2>
       <ol className="record-list">
         {education.map((item) => (
-          <li key={item.title}><p className="record-when">{item.period}</p><div><h3>{item.title}</h3><p className="record-org">{item.institution}</p><p>{item.detail}</p></div></li>
+          <li key={item.title}><p className="record-when">{item.period}</p><div><h3>{item.title}</h3><p className="record-org">{item.institution}</p>{item.detail ? <p>{item.detail}</p> : null}</div></li>
         ))}
       </ol>
 

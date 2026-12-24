@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import { HeroTrace } from "@/components/figures/hero-trace";
 
-/** Black title band used at the top of every inner page. A panel fills the coloured side. */
+/** Black title band used at the top of every inner page. The About page adds a photo panel. */
 export function PageHead({ title, lead, panel, children }: { title: string; lead: string; panel?: ReactNode; children?: ReactNode }) {
   return (
     <header className={panel ? "page-head split" : "page-head"}>
@@ -10,7 +9,7 @@ export function PageHead({ title, lead, panel, children }: { title: string; lead
         <p className="lead">{lead}</p>
         {children}
       </div>
-      {panel ? <div className="split-panel">{panel}</div> : <HeroTrace />}
+      {panel ? <div className="split-panel">{panel}</div> : null}
     </header>
   );
 }

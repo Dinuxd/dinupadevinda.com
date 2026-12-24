@@ -11,8 +11,6 @@ export type CaseStudy = {
   slug: string;
   title: string;
   lead: string;
-  /** The number shown large at the top, and what it counts. */
-  key: [string, string];
   facts: [string, string][];
   links: [string, string][];
   body: ReactNode;
@@ -24,8 +22,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "vehicular-black-box",
     title: "Vehicular Black Box",
-    lead: "A Raspberry Pi in a car that watches, listens and feels for risky driving, then reports it to a web dashboard.",
-    key: ["62,187", "motion samples we recorded and published"],
+    lead: "A Raspberry Pi in a car that uses cameras, a microphone and a motion sensor to spot risky driving, and reports it to a web dashboard.",
     facts: [
       ["When", "November 2025 to May 2026"],
       ["Team", "Three people, final-year engineering project"],
@@ -78,7 +75,7 @@ export const caseStudies: CaseStudy[] = [
           <li>The road-sign model misses about half the signs. It is very good at ignoring signs it wasn’t trained on.</li>
           <li>The released lane-change model was tuned to miss almost nothing, and raises many false alarms as a result. In cross-validation on unseen drives, its average window-level recall fell from 0.98 to 0.72.</li>
           <li>The motion-based crash score is nearly perfect because its dataset is small and clean, with one crash segment. I wouldn’t trust it on a real crash yet.</li>
-          <li>Road testing was limited. This is a student prototype, not a safety product.</li>
+          <li>We did little road testing, so it is still a student prototype.</li>
         </ul>
       </>
     )
@@ -87,7 +84,6 @@ export const caseStudies: CaseStudy[] = [
     slug: "tinystories-gpt-story-generator",
     title: "A small GPT, written by hand",
     lead: "I wrote a transformer in PyTorch to understand how one works, trained it on short stories, and put it online.",
-    key: ["38.3M", "parameters, trained from scratch"],
     facts: [
       ["When", "August 2026"],
       ["Size", "38.3 million parameters, 12 layers, 8 heads"],
@@ -124,7 +120,6 @@ export const caseStudies: CaseStudy[] = [
     slug: "transformer-scope",
     title: "TransformerScope",
     lead: "A local workbench for looking inside GPT-2 small, and an experiment that didn’t confirm what I hoped.",
-    key: ["0 of 10", "attention heads passed the stricter test"],
     facts: [
       ["When", "August 2026"],
       ["Model", "GPT-2 small: 12 layers, 144 attention heads"],
@@ -134,16 +129,15 @@ export const caseStudies: CaseStudy[] = [
     links: [["Code", `${github}/transformer-scope`], ["Method", `${github}/transformer-scope/blob/HEAD/docs/METHODOLOGY.md`]],
     body: (
       <>
-        <h2>Reading the model’s mind, layer by layer</h2>
+        <h2>What GPT-2 would say after each layer</h2>
         <p>
           The workbench can stop GPT-2 after any layer and ask what it would say next, show what each attention head
           looks at, and switch parts off to see what breaks.
         </p>
         <LogitLens />
-        <h2>The head that knew capital cities</h2>
+        <h2>Testing one attention head</h2>
         <p>
-          Switching off one head cut the chance of “Paris” by more than 99%. That looked like a discovery. It wasn’t:
-          the same change damaged unrelated facts too. Setting a head to zero pushes the model somewhere it has never
+          Switching off one head cut the chance of “Paris” by more than 99%. I took that for a discovery at first, but the same change damaged unrelated facts too. Setting a head to zero pushes the model somewhere it has never
           been. Replacing the head with its average output, a gentler test, reversed the effect.
         </p>
         <p>
@@ -154,13 +148,13 @@ export const caseStudies: CaseStudy[] = [
         <h2>What I concluded</h2>
         <p>
           Some heads clearly change factual answers. I would not call any of them “the capital head” on this
-          evidence. The failed results are in the repository next to the attractive ones.
+          evidence. The failed results are in the repository too.
         </p>
         <h2>Limits</h2>
         <ul>
           <li>GPT-2 small is an old, small model. None of this transfers automatically to modern ones.</li>
-          <li>Attention shows where a head looks, not whether looking there mattered.</li>
-          <li>It runs on your own machine, for one person. It isn’t a hosted service.</li>
+          <li>Seeing where a head looks doesn’t tell you whether it mattered.</li>
+          <li>It only runs on your own machine, for one person at a time.</li>
         </ul>
       </>
     )
@@ -169,7 +163,6 @@ export const caseStudies: CaseStudy[] = [
     slug: "ai-portfolio-assistant-rag",
     title: "The assistant on this site",
     lead: "A chatbot that answers questions about my work from my own notes, and shows where each answer came from.",
-    key: ["20 of 20", "test questions found the right notes"],
     facts: [
       ["When", "July 2026, still running"],
       ["Search", "By meaning and by keyword, combined"],
