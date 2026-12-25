@@ -94,30 +94,36 @@ export const skills = [
     ]
   },
   {
-    group: "Systems",
-    items: [
-      "ESP32",
-      "Arduino",
-      "MQTT/MQTTS",
-      "A7680C LTE",
-      "ThingsBoard",
-      "sensor integration",
-      "Go APIs",
-      "PostgreSQL"
-    ]
-  },
-  {
     group: "Software",
     items: [
       "Python",
       "TypeScript",
-      "React",
-      "Spring Boot",
+      "JavaScript",
       "Java",
       "C/C++",
       "C#",
+      "Go",
       "SQL",
+      "React",
+      "Next.js",
+      "Spring Boot",
+      "REST APIs",
+      "PostgreSQL",
+      "SQL Server",
+      "MongoDB",
       "GitHub Actions"
+    ]
+  },
+  {
+    group: "Electronics and IoT",
+    items: [
+      "ESP32",
+      "Arduino",
+      "PIC assembly",
+      "Sensor integration",
+      "MQTT/MQTTS",
+      "A7680C LTE",
+      "ThingsBoard"
     ]
   }
 ];

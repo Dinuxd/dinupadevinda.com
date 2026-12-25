@@ -4,7 +4,7 @@ export const experience = [
     role: "Trainee - Software Engineer (AI/ML)",
     period: "Sep 2026 - Present",
     location: "Sri Lanka, Hybrid",
-    summary: "I work on reading documents and identifying faces.",
+    summary: "I build software that reads documents and identifies faces.",
     highlights: [
       "An OCR pipeline, built with PP-OCRv6 and LLM APIs, that pulls fields out of documents and fills in forms.",
       "Face identification for large databases. SCRFD finds the face, then a similarity search over embeddings finds the match."

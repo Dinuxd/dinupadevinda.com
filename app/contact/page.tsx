@@ -4,7 +4,7 @@ import { PageHead } from "@/components/page-head";
 
 export const metadata = pageMetadata(
   "Contact",
-  "Contact Dinupa Devinda for machine learning projects, R&D, embedded systems, automation, and technical collaborations.",
+  "Contact Dinupa Devinda for AI/ML and software engineering work, projects and collaborations.",
   "/contact/"
 );
 

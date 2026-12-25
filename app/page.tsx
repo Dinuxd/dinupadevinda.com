@@ -18,15 +18,18 @@ const hardwareNames: Record<string, string> = {
   "smart-fish-habitat": "Aquarium that checks its water and feeds the fish"
 };
 
+const serviceLink = projects.find((item) => item.slug === "servicelink");
+
 export default function HomePage() {
   return (
     <div>
       <section className="hero split">
         <div className="split-text">
           <h1>Dinupa Devinda</h1>
-          <p className="hero-line">I build machine learning for cameras, microphones, motion sensors and text.</p>
+          <p className="hero-line">AI/ML engineer and software developer</p>
           <p className="lead">
-            Trainee software engineer (AI/ML) at Scicom, working on document OCR and face identification.
+            I enjoy training models and building the software around them. I’m a trainee software engineer (AI/ML) at Scicom,
+            with a degree in electrical and electronic engineering.
           </p>
           <div className="actions">
             <Link className="button" href="#work">See my work</Link>
@@ -87,6 +90,21 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="band band-dark">
+        <div className="wrap feature">
+          <div className="feature-text">
+            <h2>A marketplace for local services</h2>
+            <p>
+              On ServiceLink, people can list a service, find one and book it. We were a team of two, and built it
+              as a Java API with a React site on top.
+            </p>
+            <p className="tools">Java, Spring Boot, React, MongoDB, MySQL</p>
+            <Link className="more" href="/projects/#servicelink">See it with my other software</Link>
+          </div>
+          {serviceLink?.media ? <MediaButton title={serviceLink.title} media={serviceLink.media} /> : null}
+        </div>
+      </section>
+
       <section className="band band-ask">
         <div className="wrap">
           <h2>Ask my assistant about any of this</h2>
@@ -101,21 +119,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="wrap block hardware">
-        <div className="title-row">
-          <h2 className="section-title">Things I’ve wired up</h2>
-          <Link className="more" href="/projects/">All {projects.length} projects</Link>
-        </div>
-        <ul>
-          {hardware.map((slug) => {
-            const project = projects.find((item) => item.slug === slug);
-            return project?.media ? (
-              <li key={slug}><MediaButton media={project.media} title={project.title} /><p>{hardwareNames[slug]}</p></li>
-            ) : null;
-          })}
-        </ul>
-      </section>
-
       <section className="wrap block">
         <div className="title-row">
           <h2 className="section-title">Where I’ve worked</h2>
@@ -126,6 +129,25 @@ export default function HomePage() {
             <li key={job.organization}><p>{job.period}</p><h3>{job.organization}</h3><p>{job.role}</p></li>
           ))}
         </ol>
+      </section>
+
+      <section className="wrap block hardware">
+        <div className="title-row">
+          <h2 className="section-title">Where I started: electronics</h2>
+          <Link className="more" href="/projects/">All {projects.length} projects</Link>
+        </div>
+        <p className="block-intro">
+          My degree is in electrical and electronic engineering, and my first builds were devices and factory
+          machines. It still helps when the data comes from a sensor, or a model has to run on a small board.
+        </p>
+        <ul>
+          {hardware.map((slug) => {
+            const project = projects.find((item) => item.slug === slug);
+            return project?.media ? (
+              <li key={slug}><MediaButton media={project.media} title={project.title} /><p>{hardwareNames[slug]}</p></li>
+            ) : null;
+          })}
+        </ul>
       </section>
 
       <section className="band band-dark band-close"><div className="wrap closing">

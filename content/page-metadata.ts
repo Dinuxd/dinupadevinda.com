@@ -4,7 +4,7 @@ export const shareImage = {
   url: "/data/avatar/share-card.png",
   width: 1200,
   height: 630,
-  alt: "Dinupa Devinda, machine learning for cameras, microphones, motion sensors and text"
+  alt: "Dinupa Devinda, AI/ML engineer and software developer"
 };
 
 /** Title, description, canonical link and share preview for one page. */

@@ -11,7 +11,7 @@ const filters: { label: string; domains: ProjectDomain[] }[] = [
   { label: "All", domains: [] },
   { label: "AI and ML", domains: ["AI Systems", "LLM Interpretability", "Edge AI", "Computer Vision", "Audio ML", "Sensor Fusion"] },
   { label: "Software", domains: ["Software", "Backend", "Full Stack"] },
-  { label: "Hardware", domains: ["Embedded/IoT", "Hardware"] }
+  { label: "Electronics", domains: ["Embedded/IoT", "Hardware"] }
 ];
 
 /** Real output from each project, cropped from its case study figure. */
@@ -23,13 +23,13 @@ const figureStills: Record<string, string> = {
 
 /** Coursework and small builds: listed in short form so the main work stands out. */
 const small = new Set([
-  "brms-boarding-room-management-api", "edupress-store", "music-streaming-management-system",
-  "public-transport-file-database", "music-player-app", "bandpass-filter-design", "ds1302-rtc-assembly"
+  "music-streaming-management-system", "public-transport-file-database", "music-player-app", "bandpass-filter-design", "ds1302-rtc-assembly"
 ]);
 
 /** Stops "GPT-2" breaking after its hyphen. */
 const keepTogether = (title: string) => title.replace(/-(?=\d)/g, "-\u2060");
 
+const isDevice = (project: Project) => project.domains.some((domain) => domain === "Embedded/IoT" || domain === "Hardware");
 const isModel = (project: Project) => modelScores.some((item) => item.slug === project.slug);
 
 function Links({ project }: { project: Project }) {
@@ -114,10 +114,12 @@ function Compact({ projects }: { projects: Project[] }) {
 export function ProjectBrowser({ projects }: { projects: Project[] }) {
   const [selected, setSelected] = useState(0);
   const visible = projects.filter((project) => selected === 0 || project.domains.some((domain) => filters[selected].domains.includes(domain)));
+  const others = visible.filter((project) => !project.caseStudy && !isModel(project) && !small.has(project.slug));
   const groups = [
     { title: "Case studies", items: visible.filter((project) => project.caseStudy), List: Rows },
     { title: "Models inside the Black Box", items: visible.filter(isModel), List: Compact },
-    { title: "Devices and software", items: visible.filter((project) => !project.caseStudy && !isModel(project) && !small.has(project.slug)), List: Rows },
+    { title: "Software", items: others.filter((project) => !isDevice(project)), List: Rows },
+    { title: "Electronics and devices", items: others.filter(isDevice), List: Rows },
     { title: "Smaller and earlier work", items: visible.filter((project) => small.has(project.slug)), List: Compact }
   ];
 

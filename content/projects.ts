@@ -466,7 +466,7 @@ const projectEntries: Project[] = [
     role: "Full-stack developer",
     status: "Marketplace prototype",
     summary:
-      "A site for finding and booking local services. People can list a service, take bookings and message each other.",
+      "A site for finding and booking local services, built in a team of two. A Java API handles logins, listings and bookings, with a React site on top.",
     domains: ["Full Stack", "Backend"],
     stack: ["Spring Boot", "React", "MongoDB", "MySQL", "JWT"],
     metrics: [
