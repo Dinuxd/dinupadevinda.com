@@ -627,6 +627,7 @@ const projectEntries: Project[] = [
       { label: "Design", value: "OOP application" },
       { label: "Focus", value: "Data handling" }
     ],
+    repoUrl: "https://github.com/Dinuxd/music-streaming-management-java",
     presentation: "compact",
     priority: 19
   },
@@ -706,6 +707,7 @@ const projectEntries: Project[] = [
       { label: "Language", value: "Assembly" },
       { label: "Focus", value: "Low-level I/O" }
     ],
+    repoUrl: "https://github.com/Dinuxd/DS1302-RTC-Assembly-language-mini-project",
     presentation: "compact",
     priority: 21
   }
