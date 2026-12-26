@@ -28,9 +28,13 @@ export default function HomePage() {
           <h1>Dinupa Devinda</h1>
           <p className="hero-line">AI/ML engineer and software developer</p>
           <p className="lead">
-            I enjoy training models and building the software around them. I’m a trainee software engineer (AI/ML) at Scicom,
-            with a degree in electrical and electronic engineering.
+            Applied machine learning in computer vision, audio, sensor data, language models and RAG, from data preparation
+            and training to cloud and edge deployment.
           </p>
+          <dl className="hero-facts">
+            <div><dt>Now</dt><dd>Trainee software engineer (AI/ML), Scicom</dd></div>
+            <div><dt>Degree</dt><dd>BSc Eng (Hons), Electrical and Electronic Engineering, SLIIT</dd></div>
+          </dl>
           <div className="actions">
             <Link className="button" href="#work">See my work</Link>
             <a className="button button-quiet" href={profile.links.cv} download>Download CV</a>

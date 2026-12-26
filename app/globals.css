@@ -111,6 +111,17 @@ input[type="range"] { accent-color: var(--ink); width: 100%; height: 1.75rem; cu
 .hero h1 { font-size: clamp(3.25rem, min(8.2vw, 15svh), 8rem); line-height: .92; letter-spacing: -.035em; }
 .hero-line { margin-top: 1.75rem; font-size: clamp(1.35rem, 2.1vw, 1.95rem); line-height: 1.25; font-weight: 520; max-width: 30rem; text-wrap: balance; }
 .split-panel { z-index: 2; min-height: 100%; }
+/* Keep the whole introduction and the sensor trace on a laptop screen. */
+@media (min-width: 861px) {
+  .hero .split-text { padding-top: clamp(2rem, 6.5svh, 5rem); padding-bottom: calc(clamp(4.5rem, 13svh, 9.5rem) + 2.5rem); }
+  .hero .hero-trace { height: clamp(4.5rem, 13svh, 9.5rem); bottom: 1rem; }
+  .hero .split-text h1 { font-size: clamp(3.25rem, min(8.2vw, 13svh), 8rem); }
+  .hero .hero-line { max-width: 36rem; margin-top: 1.5rem; }
+}
+.hero-facts { margin-top: 1.4rem; display: grid; gap: .45rem; max-width: 34rem; font-size: 1rem; line-height: 1.45; }
+.hero-facts div { display: grid; grid-template-columns: 4.25rem 1fr; }
+.hero-facts dt { color: #a9abb1; }
+.hero-facts dd { margin: 0; color: #fff; }
 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 30%; }
 /* Let the dark studio backdrop fade into the black around it. */
 .split-panel:has(.hero-photo)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--black), transparent 14%); }
