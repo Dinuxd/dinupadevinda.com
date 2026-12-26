@@ -14,13 +14,13 @@
           "title": "Smart Fish Habitat Management System",
           "text": "Title: Smart Fish Habitat Management System\nType: Raspberry Pi automation and vision project\nSummary: Automated aquarium system for water-quality monitoring, scheduled feeding, water changing, filtration, aeration, and heating. The project also tested YOLOv11 fish detection and TensorFlow Lite vision work for water-quality assessment.\nAreas: Embedded systems, Computer vision, Automation\nStack: Raspberry Pi 4, Python, DS18B20, PH-4502C, TensorFlow Lite, YOLOv11\nLink: https://www.linkedin.com/posts/dinupadevinda_im-happy-to-share-this-advanced-automated-ugcPost-7344258111374794753-unXK/",
           "url": "https://www.linkedin.com/posts/dinupadevinda_im-happy-to-share-this-advanced-automated-ugcPost-7344258111374794753-unXK/",
-          "score": 0.8633387737019297
+          "score": 0.8497354668959505
         },
         {
           "title": "Road Sign Detection with YOLO and ONNX",
-          "text": "Title: Road Sign Detection with YOLO and ONNX\nType: Computer vision prototype\nSummary: Two-stage road-sign recognition pipeline. YOLO localizes candidate signs and an ONNX classifier separates speed limits, traffic lights, no-honking signs, and other signs for Raspberry Pi style deployment.\nAreas: Computer vision, Edge deployment\nStack: YOLO, ONNX Runtime, NCNN, OpenCV, Python, Raspberry Pi\nMetrics: 9,062 image test set, End-to-end precision 0.78, recall 0.48, F1 0.60, NCNN/Raspberry Pi deployment work\nLink: https://github.com/Dinuxd/road-sign-detection-yolo-onnx",
+          "text": "Title: Road Sign Detection with YOLO and ONNX\nType: Computer vision prototype\nSummary: Two-stage road-sign recognition pipeline. YOLO localizes candidate signs and an ONNX classifier separates speed limits, traffic lights, no-honking signs, and other signs for Raspberry Pi style deployment.\nAreas: Machine learning, Computer vision, Edge deployment\nStack: YOLO, ONNX Runtime, NCNN, OpenCV, Python, Raspberry Pi\nMetrics: 9,062 image test set, End-to-end precision 0.78, recall 0.48, F1 0.60, NCNN/Raspberry Pi deployment work\nLink: https://github.com/Dinuxd/road-sign-detection-yolo-onnx",
           "url": "https://github.com/Dinuxd/road-sign-detection-yolo-onnx",
-          "score": 0.847632573226386
+          "score": 0.8320950534435386
         }
       ]
     },
@@ -28,22 +28,22 @@
       "question": "What audio machine learning projects has Dinupa built?",
       "sources": [
         {
-          "title": "Vehicular Black Box: Vehicle Violation Detector",
-          "text": "Title: Vehicular Black Box: Vehicle Violation Detector\nType: Final-year integrated ML and embedded system\nSummary: Three-member final-year project. Dinupa built the machine learning models, tested the modules and packaged them for the Raspberry Pi; teammates led the backend, dashboard, GSM/LTE and hardware. Raspberry Pi based vehicle black-box prototype combining camera, audio, IMU, GPS/GSM inputs, violation and driving-event modules, evidence upload, backend services, and a React dashboard.\nAreas: Computer vision, Audio ML, Sensor fusion, Embedded systems, Backend, Full stack\nStack: Raspberry Pi 4B, Python, TFLite, ONNX, NCNN, Go, PostgreSQL, React, TypeScript\nLink: https://github.com/Dinuxd/vehicular-black-box-violation-detector\nLimitations: Prototype with validation notes and limitations documented. Do not describe it as a production-ready safety system.",
-          "url": "https://github.com/Dinuxd/vehicular-black-box-violation-detector",
+          "title": "Crash Detection with Audio and IMU Sensor Fusion",
+          "text": "Title: Crash Detection with Audio and IMU Sensor Fusion\nType: FYP module\nSummary: Crash detection module combining audio and IMU signals. It packages separate model outputs into fusion labels for the vehicular black-box prototype.\nAreas: Machine learning, Audio ML, IMU data, Sensor fusion\nStack: PyTorch, TensorFlow/Keras, CNN-GRU, log-mel, Raspberry Pi, Python\nLink: https://github.com/Dinuxd/crash-detection-audio-imu-fusion",
+          "url": "https://github.com/Dinuxd/crash-detection-audio-imu-fusion",
           "score": 1
         },
         {
-          "title": "Crash Detection with Audio and IMU Sensor Fusion",
-          "text": "Title: Crash Detection with Audio and IMU Sensor Fusion\nType: FYP module\nSummary: Crash detection module combining audio and IMU signals. It packages separate model outputs into fusion labels for the vehicular black-box prototype.\nAreas: Audio ML, IMU data, Sensor fusion\nStack: PyTorch, TensorFlow/Keras, CNN-GRU, log-mel, Raspberry Pi, Python\nLink: https://github.com/Dinuxd/crash-detection-audio-imu-fusion",
-          "url": "https://github.com/Dinuxd/crash-detection-audio-imu-fusion",
-          "score": 0.9043066648037718
+          "title": "Vehicle Horn Detection with Audio CNN",
+          "text": "Title: Vehicle Horn Detection with Audio CNN\nType: Audio ML prototype\nSummary: Vehicle horn detector using 1-second microphone windows, log-mel features, CNN training, and TensorFlow Lite export for lightweight inference.\nAreas: Machine learning, Audio ML, Signal processing, Edge deployment\nStack: TensorFlow, Keras, TFLite, librosa, SpecAugment, Python\nLink: https://github.com/Dinuxd/vehicle-horn-detection-audio-cnn\nLimitations: Internal metrics are strong; field validation is the next step.",
+          "url": "https://github.com/Dinuxd/vehicle-horn-detection-audio-cnn",
+          "score": 0.9907576657385947
         },
         {
-          "title": "Vehicle Horn Detection with Audio CNN",
-          "text": "Title: Vehicle Horn Detection with Audio CNN\nType: Audio ML prototype\nSummary: Vehicle horn detector using 1-second microphone windows, log-mel features, CNN training, and TensorFlow Lite export for lightweight inference.\nAreas: Audio ML, Signal processing, Edge deployment\nStack: TensorFlow, Keras, TFLite, librosa, SpecAugment, Python\nLink: https://github.com/Dinuxd/vehicle-horn-detection-audio-cnn\nLimitations: Internal metrics are strong; field validation is the next step.",
-          "url": "https://github.com/Dinuxd/vehicle-horn-detection-audio-cnn",
-          "score": 0.8983046346188147
+          "title": "Vehicular Black Box: Vehicle Violation Detector",
+          "text": "Title: Vehicular Black Box: Vehicle Violation Detector\nType: Final-year integrated ML and embedded system\nSummary: Three-member final-year project. Dinupa built the machine learning models, tested the modules and packaged them for the Raspberry Pi; teammates led the backend, dashboard, GSM/LTE and hardware. Raspberry Pi based vehicle black-box prototype combining camera, audio, IMU, GPS/GSM inputs, violation and driving-event modules, evidence upload, backend services, and a React dashboard.\nAreas: Computer vision, Audio ML, Sensor fusion, Embedded systems, Backend, Full stack\nStack: Raspberry Pi 4B, Python, TFLite, ONNX, NCNN, Go, PostgreSQL, React, TypeScript\nLink: https://github.com/Dinuxd/vehicular-black-box-violation-detector\nLimitations: Prototype with validation notes and limitations documented. Do not describe it as a production-ready safety system.",
+          "url": "https://github.com/Dinuxd/vehicular-black-box-violation-detector",
+          "score": 0.9122321867098012
         }
       ]
     },
@@ -60,13 +60,13 @@
           "title": "ServiceLink: Local Hiring Platform",
           "text": "Title: ServiceLink: Local Hiring Platform\nType: Software project: full-stack marketplace prototype\nSummary: A site for finding and booking local services, built in a team of two. A Java Spring Boot API handles logins with JWT and user roles, service listings, bookings, categories and messages, with a React site on top.\nAreas: Full stack, Backend\nStack: Spring Boot, React, MongoDB, MySQL, JWT\nLink: https://github.com/Dinuxd/Servicelink",
           "url": "https://github.com/Dinuxd/Servicelink",
-          "score": 0.797578628840924
+          "score": 0.7853029782171291
         },
         {
           "title": "BRMS Boarding Room Management API",
           "text": "Title: BRMS Boarding Room Management API\nType: Software project: backend API\nSummary: Java Spring Boot REST API for boarding-room management workflows with Spring Data JPA, SQL Server configuration, environment-based settings, and H2-backed testing.\nAreas: Backend, REST APIs\nStack: Java, Spring Boot, REST APIs, Spring Data JPA, SQL Server, H2\nLink: https://github.com/Dinuxd/brms-spring-boot-api",
           "url": "https://github.com/Dinuxd/brms-spring-boot-api",
-          "score": 0.689869591811609
+          "score": 0.6708166955225556
         }
       ]
     }

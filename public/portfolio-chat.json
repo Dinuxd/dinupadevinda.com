@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "sourceSummary": "Portfolio site, CV/LinkedIn information provided by Dinupa Devinda, public GitHub repositories, and public LinkedIn project links.",
   "profile": {
     "name": "Dinupa Devinda",
@@ -104,7 +104,7 @@
       "title": "TinyStories GPT Story Generator",
       "type": "Small language model demo",
       "summary": "Character-level GPT-style story generator built in PyTorch. The live portfolio demo is paused. Its deployment used a Cloudflare Worker proxy and a Dockerized FastAPI service on AWS EC2. The inference checkpoint is stored in Amazon S3 and was validated in an Amazon SageMaker notebook.",
-      "areas": ["Language modelling", "PyTorch", "Model serving", "Cloud deployment", "AWS", "Docker"],
+      "areas": ["Machine learning", "Language modelling", "PyTorch", "Model serving", "Cloud deployment", "AWS", "Docker"],
       "stack": ["PyTorch", "Transformer decoder", "Character tokenizer", "TinyStories", "FastAPI", "Docker", "AWS EC2", "Amazon S3", "Amazon SageMaker", "Cloudflare Workers", "TypeScript"],
       "metrics": ["38.3M trainable parameters", "12 transformer layers with 8 attention heads", "242 MB inference checkpoint", "512-character context window", "243-character vocabulary"],
       "link": "https://github.com/Dinuxd/GPT_build",
@@ -134,7 +134,7 @@
       "title": "Road Sign Detection with YOLO and ONNX",
       "type": "Computer vision prototype",
       "summary": "Two-stage road-sign recognition pipeline. YOLO localizes candidate signs and an ONNX classifier separates speed limits, traffic lights, no-honking signs, and other signs for Raspberry Pi style deployment.",
-      "areas": ["Computer vision", "Edge deployment"],
+      "areas": ["Machine learning", "Computer vision", "Edge deployment"],
       "stack": ["YOLO", "ONNX Runtime", "NCNN", "OpenCV", "Python", "Raspberry Pi"],
       "metrics": ["9,062 image test set", "End-to-end precision 0.78, recall 0.48, F1 0.60", "NCNN/Raspberry Pi deployment work"],
       "link": "https://github.com/Dinuxd/road-sign-detection-yolo-onnx"
@@ -143,7 +143,7 @@
       "title": "Vehicle Horn Detection with Audio CNN",
       "type": "Audio ML prototype",
       "summary": "Vehicle horn detector using 1-second microphone windows, log-mel features, CNN training, and TensorFlow Lite export for lightweight inference.",
-      "areas": ["Audio ML", "Signal processing", "Edge deployment"],
+      "areas": ["Machine learning", "Audio ML", "Signal processing", "Edge deployment"],
       "stack": ["TensorFlow", "Keras", "TFLite", "librosa", "SpecAugment", "Python"],
       "link": "https://github.com/Dinuxd/vehicle-horn-detection-audio-cnn",
       "limitations": "Internal metrics are strong; field validation is the next step."
@@ -152,7 +152,7 @@
       "title": "Crash Detection with Audio and IMU Sensor Fusion",
       "type": "FYP module",
       "summary": "Crash detection module combining audio and IMU signals. It packages separate model outputs into fusion labels for the vehicular black-box prototype.",
-      "areas": ["Audio ML", "IMU data", "Sensor fusion"],
+      "areas": ["Machine learning", "Audio ML", "IMU data", "Sensor fusion"],
       "stack": ["PyTorch", "TensorFlow/Keras", "CNN-GRU", "log-mel", "Raspberry Pi", "Python"],
       "link": "https://github.com/Dinuxd/crash-detection-audio-imu-fusion"
     },
@@ -160,7 +160,7 @@
       "title": "Lane Change Detection from IMU Data",
       "type": "Published dataset and ML model",
       "summary": "Recall-focused lane-change detector using BMI160 accelerometer and gyroscope windows, motion features, and XGBoost on a public BYD driving-events dataset.",
-      "areas": ["Sensor data", "Applied ML", "Dataset work"],
+      "areas": ["Machine learning", "Sensor data", "Applied ML", "Dataset work"],
       "stack": ["XGBoost", "scikit-learn", "Python", "BMI160 IMU", "Zenodo", "Kaggle"],
       "metrics": ["3.5-second IMU windows", "Recall 0.98 in internal validation", "Precision 0.51 in internal validation, so false alarms are expected", "ROC AUC 0.95"],
       "link": "https://github.com/Dinuxd/lane-change-detection-imu"
@@ -169,7 +169,7 @@
       "title": "Aggressive Driving Detection from IMU Signals",
       "type": "ML prototype",
       "summary": "Sensor-based model for classifying normal versus aggressive driving behavior using yaw-rate and acceleration windows, model comparison, and Optuna-tuned XGBoost.",
-      "areas": ["Sensor data", "Applied ML"],
+      "areas": ["Machine learning", "Sensor data", "Applied ML"],
       "stack": ["XGBoost", "Optuna", "scikit-learn", "Python", "IMU windows"],
       "metrics": ["2-second IMU windows", "ROC AUC 0.862", "Aggressive-class precision 0.93 and recall 0.51 in final validation"],
       "link": "https://github.com/Dinuxd/aggressive-driving-detection-imu"
@@ -205,6 +205,58 @@
       "areas": ["Embedded systems", "Computer vision", "Automation"],
       "stack": ["Raspberry Pi 4", "Python", "DS18B20", "PH-4502C", "TensorFlow Lite", "YOLOv11"],
       "link": "https://www.linkedin.com/posts/dinupadevinda_im-happy-to-share-this-advanced-automated-ugcPost-7344258111374794753-unXK/"
+    },
+    {
+      "title": "EduPress Store",
+      "type": "Software project: full-stack web shop",
+      "summary": "A PHP and MySQL site for a stationery shop. Customers can browse products, use a cart, upload a PDF to print, see the price and order. Shop staff manage products, orders and print jobs from an admin page.",
+      "areas": ["Full stack", "Web development"],
+      "stack": ["PHP", "MySQL", "JavaScript", "HTML", "CSS", "XAMPP"],
+      "link": "https://github.com/Dinuxd/EduPress-Store-Website",
+      "limitations": "The payment page is a demo screen and does not take real payments."
+    },
+    {
+      "title": "Music Player App",
+      "type": "Software project: desktop app",
+      "summary": "A Windows music player written in C# and .NET. It has login, a library with artist and genre filters, playlists, favourites, and an upload page for songs and cover art. The music data is kept in SQL Server.",
+      "areas": ["Desktop apps", "Databases"],
+      "stack": ["C#", ".NET 8", "Windows Forms", "SQL Server"],
+      "link": "https://github.com/Dinuxd/MusicPlayerApp",
+      "limitations": "A small coursework-style project."
+    },
+    {
+      "title": "Music Streaming System in Java and Public Transport Database in C",
+      "type": "Two small university programs",
+      "summary": "Music Streaming Management System: a Java console program with separate menus for listeners, artists and administrators. Artists add and delete songs, listeners buy packages with simulated payments, and records are kept in text files. Code: https://github.com/Dinuxd/music-streaming-management-java. Public Transport File-Based Database System: a command-line program in the C language for bus and train services. It adds routes and schedules, searches them, makes simple bookings, and saves the records in text files. Code: https://github.com/Dinuxd/public-transport-management-c.",
+      "areas": ["Object-oriented programming", "C programming", "File handling"],
+      "stack": ["Java", "C"],
+      "link": "https://www.dinupadevinda.com/projects/#music-streaming-management-system",
+      "limitations": "Small university work for practising programming basics."
+    },
+    {
+      "title": "Industrial Equipment and ATM Room Monitoring Prototypes",
+      "type": "Two electronics and IoT prototypes from the Sri Lanka Telecom (SLT) internship",
+      "summary": "Industrial Machine Monitoring System: an ESP32 reads temperature and current sensors on factory equipment and sends the readings over 4G to a ThingsBoard dashboard, using encrypted MQTT. ATM Room Monitoring and IR AC Control: tracks temperature and humidity in an ATM room and reports them remotely. Controlling the air conditioner by infrared was also tested.",
+      "areas": ["Embedded systems", "IoT", "Telemetry"],
+      "stack": ["ESP32", "A7680C", "ThingsBoard", "MQTTS", "MAX6675", "ACS712", "WebSocket MQTT", "IR control"],
+      "link": "https://www.dinupadevinda.com/projects/#industrial-machine-monitoring",
+      "limitations": "Prototypes."
+    },
+    {
+      "title": "Factory Automation at Variosystems: Automated Guided Vehicle, PCB Conveyor and Flame Treatment",
+      "type": "Three electronics and automation builds from the Variosystems training",
+      "summary": "Automated Guided Vehicle (AGV): a factory vehicle that follows a line on the floor and stops when something is in the way. It uses an Arduino Mega, Pololu motor drivers, infrared sensors, encoders and an ultrasonic sensor. Automated PCB Conveyor System: moves circuit boards along the production floor; the work covered the control code and the sensing. FLG 201 Flame-Treatment Automation Upgrade: an upgrade to the controls of a flame-treatment machine.",
+      "areas": ["Embedded systems", "Robotics", "Automation", "Manufacturing"],
+      "stack": ["C/C++", "Arduino Mega", "Motor drivers", "Sensors"],
+      "link": "https://www.dinupadevinda.com/projects/#agv"
+    },
+    {
+      "title": "DS1302 Clock in Assembly and Bandpass Filter Design",
+      "type": "Two small electronics builds",
+      "summary": "DS1302 RTC Assembly Mini Project: a clock written in assembly language for a PIC16F877A microcontroller. It reads the time and date from a DS1302 real-time clock chip and shows them on LED matrix displays. Code: https://github.com/Dinuxd/DS1302-RTC-Assembly-language-mini-project. Bandpass Filter Design: university work on an analog circuit that passes one band of frequencies. The work was in choosing the components and studying the frequency response.",
+      "areas": ["Analog circuits", "Microcontrollers", "Low-level programming"],
+      "stack": ["PIC assembly", "PIC16F877A", "DS1302", "MAX6952", "Proteus simulation"],
+      "link": "https://www.dinupadevinda.com/projects/#ds1302-rtc-assembly"
     }
   ],
   "portfolioAssistant": {
