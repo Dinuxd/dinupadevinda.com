@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "sourceSummary": "Portfolio site, CV/LinkedIn information provided by Dinupa Devinda, public GitHub repositories, and public LinkedIn project links.",
   "profile": {
     "name": "Dinupa Devinda",
     "location": "Colombo, Sri Lanka",
-    "role": "AI/ML Engineer | Software Engineer",
-    "headline": "Machine Learning & Applied AI Systems",
-    "summary": "I'm an AI/ML engineer with a background in electrical and electronic engineering, computer science, and mathematics. My hands-on work spans computer vision, audio classification, sensor-based machine learning, deep learning, large language models, and retrieval-augmented generation. I enjoy understanding how models work and building useful AI applications, from data preparation and model training to evaluation, software integration, and cloud and edge deployment. Currently employed at Scicom MSC Berhad as a Trainee - Software Engineer (AI/ML), since September 2026, in a hybrid role in Sri Lanka. Contact me for AI/ML discussions and collaboration enquiries; availability for additional work has not been specified.",
+    "role": "AI/ML engineer and software developer",
+    "headline": "Training models and building the software around them, with a background in electronics",
+    "summary": "Dinupa Devinda is an AI/ML engineer and software developer, early in a career and still learning. Trainee - Software Engineer (AI/ML) at Scicom MSC Berhad since September 2026, in a hybrid role in Sri Lanka, on document OCR and face identification. Most of the work is in Python and PyTorch: training a model, finding out where it fails, then putting it behind an API or onto a device so that people can use it. Topics so far are vision, audio, motion sensors, language models and retrieval-augmented generation (RAG). Also develops web apps and backends, mostly with Java, React and TypeScript. The background is electronics: a degree in electrical and electronic engineering, and first projects in circuits, firmware and factory machines, which helps when data comes from a sensor or a model has to run on a small board. Also studied computer science and mathematics. Get in touch about AI/ML and software engineering work, projects and collaborations; availability for additional work has not been specified.",
     "contact": {
       "email": "dwmddevinda@gmail.com",
       "linkedin": "https://www.linkedin.com/in/dinupadevinda/",
@@ -16,14 +16,15 @@
     }
   },
   "strengths": [
-    "Machine learning model development, evaluation, and deployment experiments",
-    "Computer vision, audio classification, IMU/sensor data, and applied ML projects",
-    "Engineering systems involving embedded devices, sensors, telemetry, dashboards, and APIs",
-    "Python, TensorFlow/Keras, PyTorch, scikit-learn, XGBoost, OpenCV, TFLite, ONNX, FastAPI, Docker, AWS EC2, Amazon S3, Amazon SageMaker, Cloudflare Workers, React, Spring Boot, Go, C/C++, Java, and SQL",
+    "Machine learning: preparing data, training models, evaluating them, and deploying them",
+    "Computer vision, audio classification, and motion-sensor (IMU) projects",
+    "Software development: web apps, backends and REST APIs with Python, Java, Spring Boot, React, Next.js, TypeScript, JavaScript, C/C++, C#, Go, SQL, PostgreSQL, SQL Server and MongoDB",
+    "ML and deployment tools: PyTorch, TensorFlow/Keras, scikit-learn, XGBoost, OpenCV, TFLite, ONNX, FastAPI, Docker, AWS EC2, Amazon S3, Amazon SageMaker, and Cloudflare Workers",
     "LLM application integration through a portfolio chatbot using Gemini, Cloudflare Workers, CORS, secret handling, and source-based prompting",
     "RAG implementation covering chunking, Gemini embeddings, Cloudflare Vectorize, keyword retrieval, reciprocal-rank fusion, source validation, and evaluation",
     "Small language model serving with PyTorch, FastAPI, Docker, AWS EC2, Amazon S3, Cloudflare Workers, and SageMaker notebook validation",
-    "Transformer interpretability work with GPT-2-small, logit lens, attention inspection, ablations, activation patching, causal tracing, and reproducible evaluation artifacts"
+    "Transformer interpretability work with GPT-2-small, logit lens, attention inspection, ablations, activation patching, causal tracing, and reproducible evaluation artifacts",
+    "Electronics background: ESP32, Arduino, PIC assembly, sensors, MQTT/MQTTS, 4G modems, and ThingsBoard dashboards"
   ],
   "education": [
     {
@@ -31,7 +32,7 @@
       "institution": "SLIIT",
       "period": "Oct 2022 to Oct 2026",
       "result": "Second Class Upper Division",
-      "notes": "Engineering background with work across automation, embedded systems, electronics, machine learning, computer vision, and sensor-based projects."
+      "notes": "Second Class Upper Division. The final-year project was the Vehicular Black Box. The electronics background behind the later AI and software work, covering automation, embedded systems and sensors."
     },
     {
       "degree": "BSc Physical Sciences",
@@ -62,7 +63,7 @@
       "period": "Sep 2026 - Present",
       "location": "Sri Lanka",
       "workMode": "Hybrid",
-      "summary": "Works at Scicom MSC Berhad since September 2026 as a Trainee - Software Engineer (AI/ML). Developing an OCR pipeline using PP-OCRv6 with LLM API integration for field extraction and form automation, and building face identification pipelines using SCRFD detection, embeddings, and scalable similarity search for large face databases.",
+      "summary": "Builds software that reads documents and identifies faces. One part is an OCR pipeline, built with PP-OCRv6 and LLM APIs, that pulls fields out of documents and fills in forms. The other is face identification for large databases: SCRFD finds the face, then a similarity search over embeddings finds the match.",
       "skills": ["OCR", "PP-OCRv6", "LLM APIs", "Face detection", "SCRFD", "Embeddings", "Similarity search"]
     },
     {
@@ -72,8 +73,8 @@
       "period": "Jun 2025 to Sep 2025",
       "duration": "4 months",
       "location": "Colombo, Western Province, Sri Lanka",
-      "workMode": "On-site",
-      "summary": "Developed C/C++ firmware for ESP32 edge devices with A7680C 4G modem AT-command handling, MQTT/MQTTS, HTTP, SMTP, SMS, and call support. Built telemetry pipelines using MQTT/HTTP and JSON payloads. Worked with ThingsBoard dashboards, web portals, MQTT Explorer, HiveMQ, Grafana exposure, and basic GitHub Actions/CI practice.",
+      "workMode": "Hybrid",
+      "summary": "Wrote C/C++ firmware for ESP32 devices that report over 4G with an A7680C modem, using AT commands, MQTT/MQTTS, HTTP, SMTP, SMS and calls. Sent live readings, alerts and device status to the cloud as JSON, and set up ThingsBoard dashboards and custom web portals to show the data. Debugged messages with MQTT Explorer and HiveMQ, and learned basic Grafana and GitHub Actions.",
       "skills": ["Embedded systems", "Firmware design", "C/C++", "ESP32", "A7680C", "MQTT/MQTTS", "HTTP", "IoT telemetry"]
     },
     {
@@ -84,7 +85,7 @@
       "duration": "4 months",
       "location": "Gampaha District, Western Province, Sri Lanka",
       "workMode": "On-site",
-      "summary": "Built C/C++ automation and embedded-control projects in an electronics manufacturing environment, including an Automated Guided Vehicle, flame-treatment automation upgrade, and automated PCB conveyor system. Gained exposure to SMT/THT manufacturing, ICT and functional testing, SPEA 3030/4050 test systems, FactoryLogix workflows, production data flow, and NPI processes.",
+      "summary": "Training on the floor of an electronics factory. Built three automation projects in C/C++: an Automated Guided Vehicle that follows a line, a flame-treatment upgrade, and an automated PCB conveyor. Learned SMT/THT assembly, in-circuit and functional testing on SPEA 3030/4050 machines, FactoryLogix, and how new products are introduced (NPI).",
       "skills": ["Embedded control", "C/C++", "Automation", "Electronics manufacturing", "Testing systems", "Factory workflows"]
     }
   ],
@@ -183,7 +184,7 @@
     },
     {
       "title": "BRMS Boarding Room Management API",
-      "type": "Backend project",
+      "type": "Software project: backend API",
       "summary": "Java Spring Boot REST API for boarding-room management workflows with Spring Data JPA, SQL Server configuration, environment-based settings, and H2-backed testing.",
       "areas": ["Backend", "REST APIs"],
       "stack": ["Java", "Spring Boot", "REST APIs", "Spring Data JPA", "SQL Server", "H2"],
@@ -191,8 +192,8 @@
     },
     {
       "title": "ServiceLink: Local Hiring Platform",
-      "type": "Full-stack marketplace prototype",
-      "summary": "Role-based service marketplace with Spring Boot APIs, React pages, JWT authentication, service listings, bookings, categories, and messaging.",
+      "type": "Software project: full-stack marketplace prototype",
+      "summary": "A site for finding and booking local services, built in a team of two. A Java Spring Boot API handles logins with JWT and user roles, service listings, bookings, categories and messages, with a React site on top.",
       "areas": ["Full stack", "Backend"],
       "stack": ["Spring Boot", "React", "MongoDB", "MySQL", "JWT"],
       "link": "https://github.com/Dinuxd/Servicelink"
