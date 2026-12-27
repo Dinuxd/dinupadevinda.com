@@ -93,7 +93,7 @@ export const caseStudies: CaseStudy[] = [
     links: [["Code", `${github}/GPT_build`], ["TinyStories dataset", "https://huggingface.co/datasets/roneneldan/TinyStories"]],
     body: (
       <>
-        <StoryFigure />
+        <StoryFigure heading="h2" />
         <h2>What’s inside</h2>
         <p>
           Everything in the model is written out: embeddings, masked self-attention, feed-forward layers, residual

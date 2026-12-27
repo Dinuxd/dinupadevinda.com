@@ -1,6 +1,7 @@
 interface Env {
 	STORY_API_URL: string;
 	STORY_API_KEY: string;
+	STORY_RATE_LIMITER: { limit(options: { key: string }): Promise<{ success: boolean }> };
 }
 
 type GenerateRequest = {
@@ -11,12 +12,13 @@ type GenerateRequest = {
 	seed?: unknown;
 };
 
+const MAX_REQUEST_BYTES = 4096;
+
 const allowedOrigins = new Set([
 	"https://www.dinupadevinda.com",
 	"https://dinupadevinda.com",
 	"http://localhost:3000",
 	"http://127.0.0.1:3000",
-	"http://192.168.1.9:3000",
 ]);
 
 function corsHeaders(origin: string | null) {
@@ -44,6 +46,7 @@ function jsonResponse(
 		headers: {
 			...Object.fromEntries(corsHeaders(origin)),
 			"Content-Type": "application/json; charset=utf-8",
+			"Cache-Control": "no-store",
 			"X-Content-Type-Options": "nosniff",
 		},
 	});
@@ -75,6 +78,25 @@ function readNumber(
 	return value;
 }
 
+/** Reads the body, giving up as soon as it passes the size limit. */
+async function readBody(request: Request): Promise<string | null> {
+	if (Number(request.headers.get("Content-Length") ?? 0) > MAX_REQUEST_BYTES) {
+		return null;
+	}
+
+	const decoder = new TextDecoder();
+	let size = 0;
+	let text = "";
+	for await (const chunk of request.body ?? []) {
+		size += chunk.byteLength;
+		if (size > MAX_REQUEST_BYTES) {
+			return null;
+		}
+		text += decoder.decode(chunk, { stream: true });
+	}
+	return text + decoder.decode();
+}
+
 function normalizeRequest(body: GenerateRequest) {
 	const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
 
@@ -103,13 +125,9 @@ const worker = {
 
 		if (request.method === "OPTIONS") {
 			return new Response(null, {
-				status: 204,
+				status: origin && allowedOrigins.has(origin) ? 204 : 403,
 				headers: corsHeaders(origin),
 			});
-		}
-
-		if (origin && !allowedOrigins.has(origin)) {
-			return reject("Origin is not allowed", 403, origin);
 		}
 
 		const url = new URL(request.url);
@@ -121,14 +139,35 @@ const worker = {
 			return reject("Method not allowed", 405, origin);
 		}
 
+		if (!origin || !allowedOrigins.has(origin)) {
+			return reject("Origin is not allowed", 403, origin);
+		}
+
 		const contentType = request.headers.get("Content-Type") ?? "";
 		if (!contentType.includes("application/json")) {
 			return reject("Content-Type must be application/json", 415, origin);
 		}
 
+		const client = request.headers.get("CF-Connecting-IP") ?? "unknown-client";
+		if (!(await env.STORY_RATE_LIMITER.limit({ key: client })).success) {
+			return reject("Too many stories. Please wait a minute and try again.", 429, origin);
+		}
+
+		const body = await readBody(request);
+		if (body === null) {
+			return reject("Request body is too large", 413, origin);
+		}
+
+		let input: unknown;
+		try {
+			input = JSON.parse(body);
+		} catch {
+			return reject("Invalid JSON body", 400, origin);
+		}
+
 		let payload;
 		try {
-			payload = normalizeRequest((await request.json()) as GenerateRequest);
+			payload = normalizeRequest((input ?? {}) as GenerateRequest);
 		} catch (error) {
 			return reject(
 				error instanceof Error ? error.message : "Invalid request",
@@ -151,17 +190,13 @@ const worker = {
 				signal: controller.signal,
 			});
 
-			const text = await upstream.text();
-			return new Response(text, {
-				status: upstream.status,
-				headers: {
-					...Object.fromEntries(corsHeaders(origin)),
-					"Content-Type":
-						upstream.headers.get("Content-Type") ??
-						"application/json; charset=utf-8",
-					"X-Content-Type-Options": "nosniff",
-				},
-			});
+			if (!upstream.ok) {
+				// Keep the model server's own error text private.
+				console.error(JSON.stringify({ event: "upstream_failed", status: upstream.status }));
+				return reject("Story generator is temporarily unavailable", 502, origin);
+			}
+
+			return jsonResponse(await upstream.json(), 200, origin);
 		} catch {
 			return reject("Story generator is temporarily unavailable", 502, origin);
 		} finally {

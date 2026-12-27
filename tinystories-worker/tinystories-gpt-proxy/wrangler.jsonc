@@ -8,6 +8,16 @@
 	"vars": {
 		"STORY_API_URL": "http://tinystories-api.dinupadevinda.com:8000/generate"
 	},
+	"ratelimits": [
+		{
+			"name": "STORY_RATE_LIMITER",
+			"namespace_id": "1003",
+			"simple": {
+				"limit": 10,
+				"period": 60
+			}
+		}
+	],
 	"observability": {
 		"enabled": true
 	},

@@ -12,7 +12,7 @@ const stories = data.stories as unknown as Story[];
 const labels = ["Careful", "Balanced", "Wild"];
 const name = (char: string) => (char === " " ? "space" : char === "\n" ? "new line" : char);
 
-export function StoryFigure() {
+export function StoryFigure({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
   const [storyIndex, setStoryIndex] = useState(1);
   const [position, setPosition] = useState(120);
   const sliderId = useId();
@@ -30,7 +30,7 @@ export function StoryFigure() {
     <figure className="sheet story-figure">
       <div className="figure-head">
         <div>
-          <h3>Where the model hesitates</h3>
+          <Heading>Where the model hesitates</Heading>
           <p>
             It writes one character at a time. Darker shading means it was less sure. It gives the first letter
             of a word {Math.round(data.firstLetter * 100)}% on average, and the letters after it {Math.round(data.laterLetters * 100)}%.

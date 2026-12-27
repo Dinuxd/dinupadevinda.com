@@ -13,7 +13,7 @@ export function RagWalkthrough() {
   const reduced = useReducedMotion();
   const sample = replay.samples[sampleIndex];
   return <section className="rag-walkthrough" aria-label="RAG retrieval walkthrough">
-    <h3>How it finds an answer</h3>
+    <h2>How it finds an answer</h2>
     <p>A saved run of the keyword search. The live assistant also searches by meaning.</p>
     <label htmlFor={id}>Pick a question</label>
     <select id={id} value={sampleIndex} onChange={event => { setSampleIndex(Number(event.target.value)); setStep(0); }}>

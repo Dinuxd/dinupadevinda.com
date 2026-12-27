@@ -5,6 +5,7 @@ portfolio-chat-worker/node_modules/
 .env*
 !.env.example
 pnpm-debug.log*
+.npm-cache/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

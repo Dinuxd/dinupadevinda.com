@@ -13,11 +13,7 @@ const routes = [
   "/contact/",
   ...projects.filter((project) => project.caseStudy).map((project) => `/projects/${project.slug}/`)
 ];
-const lastModified = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((route) => ({
-    url: `${siteUrl}${route}`,
-    lastModified
-  }));
+  return routes.map((route) => ({ url: `${siteUrl}${route}` }));
 }

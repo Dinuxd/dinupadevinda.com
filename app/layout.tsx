@@ -12,7 +12,7 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", v
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Dinupa Devinda | AI/ML Engineer | Software Engineer",
+    default: "Dinupa Devinda | AI/ML Engineer and Software Developer",
     template: "%s | Dinupa Devinda"
   },
   description:
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: "Dinupa Devinda | AI/ML Engineer | Software Engineer",
+    title: "Dinupa Devinda | AI/ML Engineer and Software Developer",
     description:
       "Computer vision, language models, RAG, and applied AI systems by Dinupa Devinda.",
     siteName: "Dinupa Devinda Portfolio",
@@ -31,15 +31,30 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dinupa Devinda | AI/ML Engineer | Software Engineer",
+    title: "Dinupa Devinda | AI/ML Engineer and Software Developer",
     description:
       "Computer vision, language models, RAG, and applied AI systems by Dinupa Devinda.",
     images: [shareImage.url]
-  },
-  icons: {
-    icon: profile.portrait
   }
 };
+
+/**
+ * GitHub Pages cannot send security headers, so the policy travels in the page.
+ * Turnstile runs from challenges.cloudflare.com; the chat Worker is the only other server the site talks to.
+ */
+const chatOrigin = process.env.NEXT_PUBLIC_CHAT_API_URL ? new URL(process.env.NEXT_PUBLIC_CHAT_API_URL).origin : "";
+const turnstile = "https://challenges.cloudflare.com";
+const contentPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' ${turnstile}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  `connect-src 'self' ${turnstile} ${chatOrigin}`.trim(),
+  `frame-src ${turnstile}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'"
+].join("; ");
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = {
@@ -49,12 +64,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     jobTitle: "Trainee - Software Engineer (AI/ML)",
     worksFor: { "@type": "Organization", name: "Scicom MSC Berhad" },
     url: siteUrl,
+    image: `${siteUrl}${profile.portrait}`,
+    description: "AI/ML engineer and software developer in Colombo, Sri Lanka.",
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "SLIIT" },
+      { "@type": "CollegeOrUniversity", name: "University of Kelaniya" }
+    ],
     email: profile.email,
     sameAs: [profile.links.github, profile.links.linkedin, profile.links.kaggle]
   };
 
   return (
     <html lang="en" className={archivo.variable}>
+      {process.env.NODE_ENV === "production" ? (
+        <head>
+          <meta httpEquiv="Content-Security-Policy" content={contentPolicy} />
+          <meta name="referrer" content="strict-origin-when-cross-origin" />
+        </head>
+      ) : null}
       <body>
         <script
           type="application/ld+json"
