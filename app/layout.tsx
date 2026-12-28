@@ -44,12 +44,15 @@ export const metadata: Metadata = {
  */
 const chatOrigin = process.env.NEXT_PUBLIC_CHAT_API_URL ? new URL(process.env.NEXT_PUBLIC_CHAT_API_URL).origin : "";
 const turnstile = "https://challenges.cloudflare.com";
+// Cloudflare adds its Web Analytics script to the live pages.
+const analyticsScript = "https://static.cloudflareinsights.com";
+const analyticsReport = "https://cloudflareinsights.com";
 const contentPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${turnstile}`,
+  `script-src 'self' 'unsafe-inline' ${turnstile} ${analyticsScript}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
-  `connect-src 'self' ${turnstile} ${chatOrigin}`.trim(),
+  `connect-src 'self' ${turnstile} ${analyticsReport} ${chatOrigin}`.trim(),
   `frame-src ${turnstile}`,
   "object-src 'none'",
   "base-uri 'self'",
