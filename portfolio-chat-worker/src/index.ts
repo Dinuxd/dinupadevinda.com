@@ -1,3 +1,9 @@
+import {
+  buildContactAnswer,
+  buildFallbackAnswer,
+  isContactQuestion,
+  selectFallbackChunks
+} from "./fallback";
 import { generateGroundedAnswer } from "./gemini";
 import { buildRagChunks } from "./knowledge";
 import {
@@ -125,11 +131,18 @@ async function handleChat(
     );
   }
 
+  const context = await loadPortfolioContext(env.PORTFOLIO_CONTEXT_URL);
+  const contactAnswer = isContactQuestion(question) ? buildContactAnswer(context) : null;
+  if (contactAnswer) {
+    const response: ChatResponse = { ...contactAnswer, grounded: true, retrievalMode: "direct" };
+    logChatResult(requestId, "direct", true, ["profile"], startedAt);
+    return jsonResponse(response, 200, origin);
+  }
+
   if (!env.GEMINI_API_KEY) {
     return jsonResponse({ error: "Chat backend is not configured" }, 500, origin);
   }
 
-  const context = await loadPortfolioContext(env.PORTFOLIO_CONTEXT_URL);
   const chunks = buildRagChunks(context);
   const retrieval = await retrieveEvidence(question, chunks, env);
 
@@ -172,10 +185,10 @@ async function handleChat(
     return jsonResponse(response, 200, origin);
   } catch (error) {
     logError("generation_failed", requestId, error, { retrievalMode: retrieval.mode });
-    const fallbackChunks = uniqueDisplaySources(retrieval.chunks).slice(0, 3);
+    const fallbackChunks = selectFallbackChunks(uniqueDisplaySources(retrieval.chunks));
     const response: ChatResponse = {
-      answer: buildExtractiveFallback(fallbackChunks),
-      grounded: true,
+      answer: buildFallbackAnswer(fallbackChunks),
+      grounded: false,
       sources: fallbackChunks.map(toChatSource),
       retrievalMode: retrieval.mode
     };
@@ -340,19 +353,6 @@ function buildDirectResponse(
     sources: [],
     retrievalMode
   };
-}
-
-function buildExtractiveFallback(chunks: RankedChunk[]): string {
-  if (chunks.length === 0) {
-    return "The portfolio does not include enough information to answer that clearly.";
-  }
-
-  const summaries = chunks.map((chunk) => {
-    const firstSentence = chunk.text.split(/(?<=[.!?])\s+/)[0] || chunk.text;
-    return `- ${chunk.title}: ${firstSentence.slice(0, 280)}`;
-  });
-
-  return ["The most relevant portfolio information is:", ...summaries].join("\n");
 }
 
 function toChatSource(chunk: RankedChunk): ChatSource {

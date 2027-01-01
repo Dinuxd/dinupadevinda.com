@@ -2,6 +2,10 @@ import type { GeneratedAnswer, RankedChunk } from "./types";
 
 const GEMINI_GENERATION_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const DEFAULT_MODEL = "gemini-3.6-flash";
+// A separate model has its own quota, so it can still answer when the main one is busy or limited.
+const BACKUP_MODEL = "gemini-3.5-flash-lite";
+const PRIMARY_TIMEOUT_MS = 16_000;
+const BACKUP_TIMEOUT_MS = 10_000;
 const MAX_ANSWER_CHARS = 1800;
 
 const RESPONSE_SCHEMA = {
@@ -30,7 +34,34 @@ export async function generateGroundedAnswer(
   chunks: RankedChunk[],
   env: Env
 ): Promise<GeneratedAnswer> {
-  const model = env.GEMINI_MODEL || DEFAULT_MODEL;
+  const model: string = env.GEMINI_MODEL || DEFAULT_MODEL;
+
+  try {
+    return await requestAnswer(model, PRIMARY_TIMEOUT_MS, question, chunks, env);
+  } catch (error) {
+    if (model === BACKUP_MODEL) {
+      throw error;
+    }
+
+    console.warn(
+      JSON.stringify({
+        event: "primary_model_failed",
+        model,
+        backupModel: BACKUP_MODEL,
+        error: error instanceof Error ? error.message : String(error)
+      })
+    );
+    return requestAnswer(BACKUP_MODEL, BACKUP_TIMEOUT_MS, question, chunks, env);
+  }
+}
+
+async function requestAnswer(
+  model: string,
+  timeoutMs: number,
+  question: string,
+  chunks: RankedChunk[],
+  env: Env
+): Promise<GeneratedAnswer> {
   const response = await fetch(GEMINI_GENERATION_ENDPOINT, {
     method: "POST",
     headers: {
@@ -48,11 +79,13 @@ export async function generateGroundedAnswer(
         schema: RESPONSE_SCHEMA
       }
     }),
-    signal: AbortSignal.timeout(20_000)
+    signal: AbortSignal.timeout(timeoutMs)
   });
 
   if (!response.ok) {
-    throw new Error(`Gemini generation failed with status ${response.status}`);
+    throw new Error(
+      `Gemini generation failed with status ${response.status}${await readErrorReason(response)}`
+    );
   }
 
   const data: unknown = await response.json();
@@ -65,6 +98,20 @@ export async function generateGroundedAnswer(
     grounded: generated.grounded,
     citedSourceIds: unique(generated.citedSourceIds.filter((id) => validIds.has(id)))
   };
+}
+
+/** Google's short reason (for example RESOURCE_EXHAUSTED) makes the log say what went wrong. */
+async function readErrorReason(response: Response): Promise<string> {
+  const body: unknown = await response.json().catch(() => null);
+  const error = isRecord(body) ? body.error : null;
+  if (!isRecord(error)) {
+    return "";
+  }
+
+  const reason = [error.status ?? error.code, error.message]
+    .filter((value) => typeof value === "string" || typeof value === "number")
+    .join(": ");
+  return reason ? ` (${reason.slice(0, 200)})` : "";
 }
 
 export function buildPrompt(question: string, chunks: RankedChunk[]): string {

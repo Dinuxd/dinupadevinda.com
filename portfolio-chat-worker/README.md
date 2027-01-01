@@ -17,7 +17,7 @@ Visitor question
 -> answer and clickable portfolio sources
 ```
 
-If Vectorize is temporarily unavailable, keyword retrieval still answers from the same chunks. The Worker never sends the Gemini key to the browser.
+If Vectorize is temporarily unavailable, keyword retrieval still answers from the same chunks. If the main Gemini model fails, a second model answers; if both fail, the reply says so and links the closest pages. Plain contact questions are answered straight from the notes without a model call. The Worker never sends the Gemini key to the browser.
 
 ## Important Files
 
@@ -25,6 +25,7 @@ If Vectorize is temporarily unavailable, keyword retrieval still answers from th
 - `src/knowledge.ts` - converts `portfolio-chat.json` into typed evidence chunks.
 - `src/retrieval.ts` - Gemini embeddings, Vectorize search, keyword ranking, and rank fusion.
 - `src/gemini.ts` - grounded prompt, structured output schema, and citation validation input.
+- `src/fallback.ts` - direct contact answers and the backup reply.
 - `src/security.ts` - body limits, CORS, prompt-injection checks, and constant-time admin-token verification.
 - `wrangler.jsonc` - bindings, public configuration, rate limit, and observability.
 - `test/retrieval.test.mjs` - deterministic retrieval and security unit tests.
